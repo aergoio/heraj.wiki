@@ -4,15 +4,12 @@ The heraj project is a java implementation of hera. So, what's hera? Hera is a g
 
 This wiki consists of followings
 * Getting started
+* Data structure
+  * ResultOrError
+  * ResultOrErrorFuture
 * Clients
   * Strategies
   * AergoClient
   * AergoEitherClient
   * AergoAsyncClient
-* Operations
-  * AccountOperation
-  * SignOperation
-  * BlockOperation
-  * BlockChainOperation
-  * TransactionOperation
-  * ContractOperation
+* Examples

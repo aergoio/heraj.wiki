@@ -1,10 +1,11 @@
-* Getting started
-* Data structure
-  * ResultOrError
-  * ResultOrErrorFuture
-* Clients
-  * Strategies
-  * AergoClient
-  * AergoEitherClient
-  * AergoAsyncClient
-* Examples
+* [Home](https://github.com/aergoio/heraj/wiki/Home)
+* [Getting started](https://github.com/aergoio/heraj/wiki/Getting-started)
+* [Data structure](https://github.com/aergoio/heraj/wiki/Data-structure)
+  * [ResultOrError](https://github.com/aergoio/heraj/wiki/ResultOrError)
+  * [ResultOrErrorFuture](https://github.com/aergoio/heraj/wiki/ResultOrErrorFuture)
+* [Clients](https://github.com/aergoio/heraj/wiki/Clients)
+  * [Strategy](https://github.com/aergoio/heraj/wiki/Strategy)
+  * [AergoClient](https://github.com/aergoio/heraj/wiki/AergoClient)
+  * [AergoEitherClient](https://github.com/aergoio/heraj/wiki/AergoEitherClient)
+  * [AergoAsyncClient](https://github.com/aergoio/heraj/wiki/AergoAsyncClient)
+* [Examples](https://github.com/aergoio/heraj/wiki/Examples)

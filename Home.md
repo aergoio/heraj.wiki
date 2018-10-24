@@ -7,6 +7,7 @@ This wiki consists of followings
 * [Data structure](https://github.com/aergoio/heraj/wiki/Data-structure)
   * [ResultOrError](https://github.com/aergoio/heraj/wiki/ResultOrError)
   * [ResultOrErrorFuture](https://github.com/aergoio/heraj/wiki/ResultOrErrorFuture)
+* [Account](https://github.com/aergoio/heraj/wiki/Account)
 * [Clients](https://github.com/aergoio/heraj/wiki/Clients)
   * [Strategy](https://github.com/aergoio/heraj/wiki/Strategy)
   * [AergoClient](https://github.com/aergoio/heraj/wiki/AergoClient)

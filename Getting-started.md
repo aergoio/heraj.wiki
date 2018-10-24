@@ -76,7 +76,8 @@ final TxHash txHash = aergoClient.getTransactionOperation().commit(transaction);
 
 ### Query transaction
 ```java
-final Transaction quried = aergoClient.getTransactionOperation().getTransaction(txHash);
+final Transaction queried = aergoClient.getTransactionOperation().getTransaction(txHash);
+System.out.println(queried);
 ```
 
 ### Total
@@ -100,5 +101,6 @@ final Signature signature = aergoClient.getAccountOperation().sign(account, tran
 transaction.setSignature(signature);
 
 final TxHash txHash = aergoClient.getTransactionOperation().commit(transaction);
-final Transaction quried = aergoClient.getTransactionOperation().getTransaction(txHash);
+final Transaction queried = aergoClient.getTransactionOperation().getTransaction(txHash);
+System.out.println(queried);
 ```

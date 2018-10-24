@@ -40,9 +40,10 @@ final ServerManagedAccount account = aergoClient.getAccountOperation().create("p
 ### Export & Import
 We can export private key as encrypted private key with origin password.
 ```java
+// encrypted with  "password"
 final EncryptedPrivateKey encryptedKey = aergoClient.getAccountOperation()
   .exportKey(Authentication.of(account.getAddress(), "password"));
-final String encodedEncryptedKey = encryptedKey.toString(); // encrypted with  "password"
+final String encodedEncryptedKey = encryptedKey.toString(); 
 ```
 
 It can be imported to a server with new password. 

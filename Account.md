@@ -27,6 +27,7 @@ final AergoKey aergoKey = AergoKey.of(encryptedKey, "password");
 ```
 
 ## ServerManagedAccount
+ServerManagedAccount is an account whose key is stored in server keystore with encrypted.
 
 ```java
 final AergoClient aergoClient = new AergoClientBuilder()

@@ -10,7 +10,7 @@ AergoClient aergoClient = new AergoClientBuilder()
 
 There are 5 type of operations.  
 * [AccountOperation](#AccountOperation)
-* [Blockoperation](#Blockoperation)
+* [BlockOperation](#Blockoperation)
 * [BlockchainOperation](#BlockchainOperation)
 * [TransactionOperation](#TransactionOperation)
 * [ContractOperation](#ContractOperation)

@@ -103,16 +103,16 @@ We can easily bind contract result with jackson library. Note that we use lombok
 public static class Data {
   @Getter
   @Setter
-  protected int va1;
+  protected String va1;
 
   @Getter
   @Setter
-  protected String val2;
+  protected int val2;
 }
 
 ContractResult queryResult = aergoClient.getContractOperation().query(query);
 Data data = queryResult.bind(Data.class);
 
 System.out.println(data)
--> Data(val1=32, val2=Someone)
+-> Data(val1=Someone, val2=32)
 ```

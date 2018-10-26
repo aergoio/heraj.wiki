@@ -229,19 +229,10 @@ String password = "password";
 ServerManagedAccount sender = aergoClient.getAccountEitherOperation().create(password);
 AccountAddress recipient = AccountAddress.of(() -> "AmLbHdVs4dNpRzyLirs8cKdV26rPJJxpVXG1w2LLZ9pKfqAHHdyg");
 
-aergoClient.getAccountEitherOperation().unlock(Authentication.of(sender.getAddress(), password));
+...
+
+// assume sender is unlocked
 TxHash txHash = aergoClient.getTransactionEitherOperation().send(sender, recipient, 10L).getResult();
-aergoClient.getAccountEitherOperation().lock(Authentication.of(sender.getAddress(), password));
-```
-
-This is nonsense.
-```java
-AergoKey key = new AergoKeyGenerator().create();
-Account sender = ClientManagedAccount.of(key);
-AccountAddress recipient = AccountAddress.of(() -> "AmLbHdVs4dNpRzyLirs8cKdV26rPJJxpVXG1w2LLZ9pKfqAHHdyg");
-
-// returns false
-aergoClient.getAccountEitherOperation().unlock(Authentication.of(sender.getAddress(), password));
 ```
 
 ## ContractEitherOperation

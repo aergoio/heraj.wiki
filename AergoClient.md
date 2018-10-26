@@ -207,56 +207,15 @@ Transaction queried = aergoClient.getTransactionOperation().getTransaction(txHas
 
 Commit transaction.
 ```java
-// create a server managed account
-String password = "password";
-ServerManagedAccount account = aergoClient.getAccountOperation().create(password);
-
 // make a transaction
 Transaction transaction = new Transaction();
 transaction.setNonce(account.nextNonce());
 transaction.setAmount(1L);
 transaction.setSender(account);
-transaction.setRecipient(
-    AccountAddress.of(() -> "AmLbHdVs4dNpRzyLirs8cKdV26rPJJxpVXG1w2LLZ9pKfqAHHdyg"));
-
-// unlock account before sign it
-aergoClient.getAccountOperation().unlock(Authentication.of(account.getAddress(), password));
-
-// sign it
-Signature signature = aergoClient.getAccountOperation().sign(account, transaction);
-
-// lock after sign it
-aergoClient.getAccountOperation().lock(Authentication.of(account.getAddress(), password));
-
-// fill signature with previous one
-transaction.setSignature(signature);
+...
 
 // commit request
 TxHash txHash = aergoClient.getTransactionOperation().commit(transaction);
-```
-
-```java
-// create a client managed account
-AergoKey key = new AergoKeyGenerator().create();
-Account account = ClientManagedAccount.of(key);
-
-// make a transaction
-Transaction transaction = new Transaction();
-transaction.setNonce(account.nextNonce());
-transaction.setAmount(1L);
-transaction.setSender(account);
-transaction.setRecipient(
-    AccountAddress.of(() -> "AmLbHdVs4dNpRzyLirs8cKdV26rPJJxpVXG1w2LLZ9pKfqAHHdyg"));
-
-// sign it
-Signature signature = aergoClient.getAccountOperation().sign(account, transaction);
-
-// fill signature with previous one
-transaction.setSignature(signature);
-
-// commit request
-TxHash txHash = aergoClient.getTransactionOperation().commit(transaction);
-System.out.println(txHash);
 ```
 
 ### send

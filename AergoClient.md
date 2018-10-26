@@ -82,18 +82,6 @@ boolean unlockResult = aergoClient.getAccountOperation().unlock(Authentication.o
 
 Sign a transaction.
 ```java
-Account account = aergoClient.getAccountOperation().create("password");
-
-Transaction transaction = new Transaction();
-Signature signature = aergoClient.getAccountOperation().sign(account, transaction);
-transaction.setSignature(signature);
-```
-
-We can sign with a client managed account.
-```java
-AergoKey key = new AergoKeyGenerator().create();
-Account account = ClientManagedAccount.of(key);
-
 Transaction transaction = new Transaction();
 Signature signature = aergoClient.getAccountOperation().sign(account, transaction);
 transaction.setSignature(signature);
@@ -103,35 +91,11 @@ transaction.setSignature(signature);
 
 Verify a transaction if account has signed or not.
 ```java
-Account account = aergoClient.getAccountOperation().create("password");
-
 Transaction transaction = new Transaction();
 // returns false
 boolean verifyResult = aergoClient.getAccountOperation().verify(account, transaction);
 ```
 ```java
-Account account = aergoClient.getAccountOperation().create("password");
-
-Transaction transaction = new Transaction();
-Signature signature = aergoClient.getAccountOperation().sign(account, transaction);
-transaction.setSignature(signature);
-// returns true
-boolean verifyResult = aergoClient.getAccountOperation().verify(account, transaction);
-```
-
-Verification is also can be done with client managed account.
-```java
-AergoKey key = new AergoKeyGenerator().create();
-Account account = ClientManagedAccount.of(key);
-
-Transaction transaction = new Transaction();
-// returns false
-boolean verifyResult = aergoClient.getAccountOperation().verify(account, transaction);
-```
-```java
-AergoKey key = new AergoKeyGenerator().create();
-Account account = ClientManagedAccount.of(key);
-
 Transaction transaction = new Transaction();
 Signature signature = aergoClient.getAccountOperation().sign(account, transaction);
 transaction.setSignature(signature);

@@ -10,7 +10,7 @@ AergoEitherClient aergoClient = new AergoClientBuilder()
 
 There are 5 type of operations.  
 * [AccountEitherOperation](#AccountEitherOperation)
-* [BlockEitherOperation](#Blockoperation)
+* [BlockEitherOperation](#BlockEitherOperation)
 * [BlockchainEitherOperation](#BlockchainEitherOperation)
 * [TransactionEitherOperation](#TransactionEitherOperation)
 * [ContractEitherOperation](#ContractEitherOperation)
@@ -53,7 +53,7 @@ boolean lockResult = aergoClient.getAccountEitherOperation().lock(Authentication
 This methods has no meaning when account is not stored in a server.
 ```java
 AergoKey key = new AergoKeyGenerator().create();
-Account account = ClientManagedAccount.of(key).getResult();
+Account account = ClientManagedAccount.of(key);
 
 // false since an address corresponding to key is not stored in a server
 boolean lockResult = aergoClient.getAccountEitherOperation().lock(Authentication.of(account.getAddress(), "password").getResult();
@@ -72,7 +72,7 @@ boolean lockResult = aergoClient.getAccountEitherOperation().unlock(Authenticati
 This methods has no meaning when account is not stored in server.
 ```java
 AergoKey key = new AergoKeyGenerator().create();
-Account account = ClientManagedAccount.of(key).getResult();
+Account account = ClientManagedAccount.of(key);
 
 // false since an address corresponding to key is not stored in a server
 boolean unlockResult = aergoClient.getAccountEitherOperation().unlock(Authentication.of(account.getAddress(), "password").getResult();

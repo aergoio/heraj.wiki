@@ -8,4 +8,5 @@ AergoClient aergoClient = new AergoClientBuilder()
         .build();
 ```
 
+For more about aergo client, see [AergoClient](https://github.com/aergoio/heraj/wiki/AergoClient)  
 For more about strategy, see [Strategy](https://github.com/aergoio/heraj/wiki/Strategy)

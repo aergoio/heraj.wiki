@@ -1,5 +1,6 @@
 * [Home](https://github.com/aergoio/heraj/wiki/Home)
 * [Getting started](https://github.com/aergoio/heraj/wiki/Getting-started)
+  * [Download and build aergo client](https://github.com/aergoio/heraj/wiki/Download-and-build-aergo-client)
   * [Create an account](https://github.com/aergoio/heraj/wiki/Create-an-account)
   * [Commit transaction](https://github.com/aergoio/heraj/wiki/Commit-transaction)
   * [Smart contract](https://github.com/aergoio/heraj/wiki/Smart-contract)

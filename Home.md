@@ -4,6 +4,7 @@ The heraj project is a java implementation of hera. So, what's hera? Hera is a g
 
 This wiki consists of followings
 * [Getting started](https://github.com/aergoio/heraj/wiki/Getting-started)
+  * [Build aergo client](https://github.com/aergoio/heraj/wiki/Build-aergo-client)
   * [Create an account](https://github.com/aergoio/heraj/wiki/Create-an-account)
   * [Commit transaction](https://github.com/aergoio/heraj/wiki/Commit-transaction)
   * [Smart contract](https://github.com/aergoio/heraj/wiki/Smart-contract)

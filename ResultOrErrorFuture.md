@@ -1,6 +1,6 @@
 # ResultOrErrorFuture
 
-ResultOrErrorFuture is a future of ResultOrError. It extends EitherFuture which extends java Future. EitherFuture is same as java Future except for it doesn't throw exception when cancel, get method is called. ResultOrErrorFuture is similar with java 8 CompletableFuture (both have complete method and can be used to build async function chain). As the ResultOrError holds error when occurs, ResultOrErrorFuture also holds an error when occurs. Async function chain is an callback chain when target of future is complete. ResultOrErrorFuture can be used to build a async function chain and a function chain is executed only if no error occurred during a function chain.  
+ResultOrErrorFuture is a future of ResultOrError. It extends EitherFuture which extends java Future. EitherFuture is same as java Future except for it doesn't throw exception when cancel or get method is called. ResultOrErrorFuture is similar with java 8 CompletableFuture (both have complete method and can be used to build async function chain). As the ResultOrError holds error when occurs, ResultOrErrorFuture also holds an error when occurs. Async function chain is an callback chain when target of future is complete. ResultOrErrorFuture can be used to build a async function chain and a function chain is executed only if no error occurred during a function chain.  
 eg.
 ```java
 import static hera.api.tupleorerror.FunctionChain.fail;
@@ -36,13 +36,13 @@ public static void main(String[] args) {
   });
   ResultOrErrorFuture<Boolean> chain = future.map(Object::toString).map(String::length)
       .filter(l -> l < 2).ifPresent(System.out::println);
-  ResultOrError result = chain.get(); // returns after 5 seconds immediately
+  ResultOrError result = chain.get(); // returns after 5 seconds
 }
 ```
-A function chain of above examples will be executed after 5 seconds sleep. So, it prints result after 5 seconds sleep. 
+A function chain of above examples will be executed after 5 seconds sleep. So, it prints result after 5 seconds.
 
 Like ResultOrError, if any of an error occurs function chain step, ResultOrErrorFuture will have an exception describing an error.
-eg. 
+eg.
 ```java
 import static hera.api.tupleorerror.FunctionChain.fail;
 import static hera.api.tupleorerror.FunctionChain.success;
@@ -54,9 +54,10 @@ public static void main(String[] args) {
   ResultOrError result = chain.get(); // returns immediately, hold an exception
 }
 ```
-Since "string" can't be parsed to integer, future.map(Integer::parseInt) will fail. So all of the following function chain will be not invoked asynchronously. A return value of chain.get() would have an exception not result.
+Since "string" can't be parsed to integer, future.map(Integer::parseInt) will fail. So all of the following function chain will be not invoked asynchronously. A return value of chain.get() would have not result but an exception.
 
 ## Supply
+
 To supply ResultOrErrorFuture, use following methods:
 ```java
 import static hera.api.tupleorerror.FunctionChain.fail;
@@ -70,9 +71,17 @@ public static void main(String[] args) {
 ```
 
 ## Methods
+
 ResultOrErrorFuture provides following methods
+* [get](#get)
+* [complete](#complete)
+* [ifPresent](#ifPresent)
+* [filter](#filter)
+* [map](#map)
+* [flatMap](#flatMap)
 
 ### get
+
 It's get method of java future. But unlike java future, ResultOrErrorFuture doesn't return template value but ResultOrError holding template value.
 ```java
 ResultOrErrorFuture<Integer> future = ResultOrErrorFutureFactory.supply(() -> success(3));
@@ -99,7 +108,7 @@ ResultOrErrorFuture<Integer> future = ResultOrErrorFutureFactory.supply(() -> {
 });
 future.complete(success(5));
 ResultOrError<Integer> result = future.get();
-Integer val = result.getResult(); // return 5
+Integer val = result.getResult(); // return 5 immediately
 ```
 
 ### ifPresent
@@ -107,12 +116,14 @@ It invokes provided consumer if result is present. If does not invoke provided c
 ```java
 ResultOrErrorFuture<Integer> future = ResultOrErrorFutureFactory.supply(() -> success(3));
 future.ifPresent(v -> System.out.println(v.intValue())); // print 3 asynchronously
-future.get();
+ResultOrError<Boolean> resultOrError = future.get();
+boolean result = resultOrError.getResult(); // returns true
 ```
 ```java
 ResultOrErrorFuture<Integer> future = ResultOrErrorFutureFactory.supply(() -> fail(new UnsupportedOperationException());
 future.ifPresent(v -> System.out.println(v.intValue())); // does not print 3 asynchronously
-future.get();
+ResultOrError<Boolean> resultOrError = future.get();
+boolean result = resultOrError.getResult(); // throws UnsupportedOperationException
 ```
 
 ### filter
@@ -125,15 +136,15 @@ Integer val = result.getResult(); // returns 3
 ```
 ```java
 ResultOrErrorFuture<Integer> future = ResultOrErrorFutureFactory.supply(() -> success(3));
-ResultOrErrorFuture<Integer> filtered = future.filter(v -> v >= 3); // run asynchronously
+ResultOrErrorFuture<Integer> filtered = future.filter(v -> v < 2); // run asynchronously
 ResultOrError<Integer> result = filtered.get();
-Integer val = result.getResult(); // throws an exception describing filtering.
+Integer val = result.getResult(); // throws an exception describing filtering
 ```
 ```java
 ResultOrErrorFuture<Integer> future = ResultOrErrorFutureFactory.supply(() -> fail(new UnsupportedOperationException());
 ResultOrErrorFuture<Integer> filtered = future.filter(v -> v >= 3); // run asynchronously
 ResultOrError<Integer> result = filtered.get();
-Integer val = result.getResult(); // throws an exception describing filtering.
+Integer val = result.getResult(); // throws UnsupportedOperationException
 ```
 
 ### map
@@ -152,7 +163,7 @@ String val = result.getResult(); // throws exception
 ```
 
 ### flatMap
-It invokes provided function if value is present. Otherwise, throws exception it has. It takes function whose return value is ResultOrErrorFuture type. 
+It invokes provided function if value is present. Otherwise, throws exception it has. It takes function whose return value is ResultOrErrorFuture type.
 ```java
 ResultOrErrorFuture<Integer> future = ResultOrErrorFutureFactory.supply(() -> success(3));
 ResultOrErrorFuture<Integer> next = future.flatMap(v -> ResultOrErrorFutureFactory.supply(() -> success(v + 2)))

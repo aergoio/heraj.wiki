@@ -37,7 +37,6 @@ dependencies {
 }
 ```
 
-
 ### Build AergoClient
 
 ```java
@@ -72,6 +71,11 @@ transaction.setSignature(signature)
 ### Commit transaction
 ```java
 final TxHash txHash = aergoClient.getTransactionOperation().commit(transaction);
+```
+
+Note: commit would throws exception since new account has no balance. To avoid it, run aergosvr with test mode by settting flag in config.toml.
+```
+enabletestmode = true
 ```
 
 ### Query transaction

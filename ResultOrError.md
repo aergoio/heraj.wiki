@@ -19,7 +19,7 @@ If you are familiar with java 8 Optional, it is easy to understand the operation
 4. Apply System.out::println only if ResultOrError has a result
 
 If any of an error occurs during 4 step, ResultOrError functor will have an exception describing an error.
-eg. 
+eg.
 ```java
 import static hera.api.tupleorerror.FunctionChain.fail;
 import static hera.api.tupleorerror.FunctionChain.success;
@@ -46,6 +46,17 @@ public static void main(String[] args) {
 
 ## Methods
 ResultOrError provides following methods
+* [getResult](#getResult)
+* [hasResult](#hasResult)
+* [getError](#getError)
+* [hasError](#hasError)
+* [ifPresent](#ifPresent)
+* [filter](#filter)
+* [map](#map)
+* [flatMap](#flatMap)
+* [orElse](#orElse)
+* [orElseGet](#orElseGet)
+* [getOrThrows](#getOrThrows)
 
 ### getResult
 It returns current result value if present. Otherwise, throws exception it has.
@@ -134,7 +145,7 @@ String val = mapped.getResult(); // throws UnsupportedOperationException
 ```
 
 ### flatMap
-It invokes provided function if value is present. Otherwise, throws exception it has. It takes function whose return value is ResultOrError type. 
+It invokes provided function if value is present. Otherwise, throws exception it has. It takes function whose return value is ResultOrError type.
 ```java
 ResultOrError<Integer> intOrError = success(3);
 ResultOrError<String> flatMapped = intOrError.flatMap(v -> success(v.toString()));
@@ -169,12 +180,12 @@ Integer val = intOrError.orElse(() -> 4); // returns 4
 ```
 
 ### getOrThrows
-It returns current result value if present. Otherwise throws Exception passed by. 
+It returns current result value if present. Otherwise throws Exception passed by.
 ```java
 ResultOrError<Integer> intOrError = success(3);
 Integer val = intOrError.getOrThrows(() -> new UnsupportedOperationException())); // returns 3
 ```
 ```java
-ResultOrError<Integer> intOrError = fail(new UnsupportedOperationException());
+ResultOrError<Integer> intOrError = fail(new IllegalStateException());
 Integer val = intOrError.getOrThrows(() -> new UnsupportedOperationException())); // throws UnsupportedOperationException
 ```

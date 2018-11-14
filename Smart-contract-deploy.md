@@ -10,8 +10,7 @@ end
 function getHello(say)
   return "Hello " .. say
 end
-abi.register(hello)
-abi.register(getHello)
+abi.register(hello, getHello)
 ```
 
 ## Make payload form

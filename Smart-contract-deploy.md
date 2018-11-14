@@ -3,14 +3,19 @@
 Aergo chain execute smart contract with a payload in transaction. The payload is base58 with checksum encoded form (with some additional protocol) of raw lua contract code.  
 eg.
 ```lua
-function hello(say)
-  print("Hello " .. say)
+function constructor(key, arg1, arg2)
+  system.setItem(key, {intVal=arg1, stringVal=arg2})
 end
 
-function getHello(say)
-  return "Hello " .. say
+function set(key, arg1, arg2)
+  system.setItem(key, {intVal=arg1, stringVal=arg2})
 end
-abi.register(hello, getHello)
+
+function get(key)
+  return system.getItem(key)
+end
+
+abi.register(set, get)
 ```
 
 ## Make payload form

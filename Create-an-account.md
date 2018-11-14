@@ -1,6 +1,6 @@
 # Create an account
 
-We can create an account either key or passowrd. An account created with key is not stored in server keystore unless explicitly imported. But an account created with password is stored in server keystore. Server keystore holds encrypted private key encrypted with a password. So we have to unlock with password before use it.
+We can create an account either key or password. An account created with key is not stored in server keystore unless explicitly imported. But an account created with password is stored in server keystore. Server keystore holds encrypted private key encrypted with a password. So we have to unlock with password before use it.
 
 ## Create with a key.
 

@@ -37,7 +37,7 @@ ContractDefinition definition = ContractDefinition.of(encodedPayload);
 If contract has constructor, we can pass constructor arguments. Make sure that type of constructor argument can be processed correctly in contract code.
 ```java
 Base58WithChecksum encodedPayload = () -> "${contract_payload}"
-ContractDefinition definition = ContractDefinition.of(encodedPayload, 32, "One");
+ContractDefinition definition = ContractDefinition.of(encodedPayload, "initKey, "InitOne", 1);
 ```
 
 After instantiate `ContractDefinition`, we can deploy it with aergo client.

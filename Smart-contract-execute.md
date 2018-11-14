@@ -12,7 +12,7 @@ ContractInvocation execInvocation = ContractInvocation.of(contractAddress, execF
 
 If contract function has an arguments, we can pass it.
 ```java
-ContractInvocation execInvocation = ContractInvocation.of(contractAddress, execFunction, "key", 123, "Two");
+ContractInvocation execInvocation = ContractInvocation.of(contractAddress, execFunction, "key", "Someone", 32);
 ```
 
 To execute it, use aergo client.

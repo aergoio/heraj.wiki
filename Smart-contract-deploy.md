@@ -4,11 +4,11 @@ Aergo chain execute smart contract with a payload in transaction. The payload is
 eg.
 ```lua
 function constructor(key, arg1, arg2)
-  system.setItem(key, {intVal=arg1, stringVal=arg2})
+  system.setItem(key, {val1=arg1, val2=arg2})
 end
 
 function set(key, arg1, arg2)
-  system.setItem(key, {intVal=arg1, stringVal=arg2})
+  system.setItem(key, {val1=arg1, val2=arg2})
 end
 
 function get(key)

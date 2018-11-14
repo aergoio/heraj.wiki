@@ -2,7 +2,7 @@
 
 Contract invocation is calling smart contract function already defined in a deployment. Contract function can be obtained by name from contract interface.
 ```java
-ContractFunction execFunction = contractInterface.findFunction("getConsVal").get();
+ContractFunction execFunction = contractInterface.findFunction("set").get();
 ```
 
 To invocate it, instantiate `ContractInvocation`.
@@ -12,7 +12,7 @@ ContractInvocation execInvocation = ContractInvocation.of(contractAddress, execF
 
 If contract function has an arguments, we can pass it.
 ```java
-ContractInvocation execInvocation = ContractInvocation.of(contractAddress, execFunction, "123", "Two");
+ContractInvocation execInvocation = ContractInvocation.of(contractAddress, execFunction, "key", 123, "Two");
 ```
 
 To execute it, use aergo client.

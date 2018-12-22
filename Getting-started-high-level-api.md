@@ -1,5 +1,0 @@
-* [Build wallet](https://github.com/aergoio/heraj/wiki/build-wallet)
-* [Save key and unlock account](https://github.com/aergoio/heraj/wiki/save-key-and-unlock-account)
-* [Send aergo](https://github.com/aergoio/heraj/wiki/send-aergo)
-* [Contract deploy and execute](https://github.com/aergoio/heraj/wiki/high-level-contract-deploy-and-execute)
-* [Define interface for contract and execute](https://github.com/aergoio/heraj/wiki/Define-interface-for-contract-and-execute)

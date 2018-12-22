@@ -22,3 +22,4 @@
   * [AergoEitherClient](https://github.com/aergoio/heraj/wiki/aergoeitherclient)
   * [AergoAsyncClient](https://github.com/aergoio/heraj/wiki/aergoasyncclient)
 * [Examples](https://github.com/aergoio/heraj/wiki/examples)
+* [Documentation](https://aergoio.github.io/heraj/)

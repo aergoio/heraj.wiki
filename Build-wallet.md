@@ -17,4 +17,16 @@ Secure         : stores the key in a binded java keystore.
 ServerKeyStore : stores the key in a server key store.
 ```
 
-
+In case of _Secure_, you have to bind [java keystore](https://docs.oracle.com/javase/7/docs/api/java/security/KeyStore.html)
+```java
+final java.security.KeyStore keyStore = java.security.KeyStore.getInstance("PKCS12");
+final String keyStorePath = "your_store_path";
+final String keyStorePasword = "your_store_password";
+try {
+  keyStore.load(new FileInputStream(keyStorePath),
+      keyStorePasword.toCharArray());
+} catch (CertificateException | IOException e) {
+  // make keystore if not exists
+  keyStore.load(null, keyStorePasword.toCharArray());
+}
+```

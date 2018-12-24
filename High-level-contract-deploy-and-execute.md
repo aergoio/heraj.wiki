@@ -1,3 +1,5 @@
+To get an information of writing smart contract, see [aergo smart contract](https://github.com/aergoio/aergo/wiki/smart-contract)
+
 # Deploy
 
 You have the following smart contract code written in lua.

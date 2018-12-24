@@ -27,9 +27,9 @@ final AccountAddress accountAddress = AccountAddress.of("AmLbHdVs4dNpRzyLirs8cKd
 final Account account = new AccountFactory().create(accountAddress);
 ```
 
-## Create account by saving key in the server keystore encrypted with password.
+## With server keystore
 
-Create an account with password.
+Create account by saving key in the server keystore encrypted with password.
 ```java
 final AergoClient aergoClient = new AergoClientBuilder()
       .addStrategy(new NettyConnectStrategy("localhost:7845"))
@@ -38,6 +38,16 @@ final AergoClient aergoClient = new AergoClientBuilder()
 
 final String password = "password";
 final Account account = aergoClient.getKeyStoreOperation().create(password);
+```
+
+Or you can import private key with encryptd private key.
+```java
+// encrypted with "password"
+final EncryptedPrivateKey encryptedKey = EncryptedPrivateKey.of("47pArdc5PNS9HYY9jMMC7zAuHzytzsAuCYGm5jAUFuD3amQ4mQkvyUaPnmRVSPc2iWzVJpC9Z");
+
+// "password" is used to decrypt
+// "newpassword" is used to store encrypted private key with an encrypt key "newpassword".
+final Account account = aergoClient.getAccountOperation().importKey(encryptedKey, "password", "newpassword");
 ```
 
 # Export

@@ -13,6 +13,7 @@ Writing interface is simple. Just use the supported with the following rule
 2. Any method with return type is considered as smart contract query (not a transaction).
 3. Interface method and argument count must be same as smart contract function.
 4. Interface must extend an interface `hera.contract.SmartContract`.
+5. Never use the method of `hera.contract.SmartContract` in your interface. (Overloading is possible. Just NOT override it. That will be not work since those methods are considered as special method).
 
 Now let's make a interface. You have the following smart contract code written in lua.
 ```lua
@@ -83,7 +84,7 @@ It looks strange since lua setItem code are the same. This is because lua is dyn
 Consider interface as an intention holder of smart contract writer (Writer : I want this function to used with string argument!) and a simple wrapper to the smart contract.
 
 Run is simple. Just bind any _Wallet_ with unlocked key.
-```
+```java
 final Wallet wallet = new WalletBuilder()
     .withEndpoint("localhost:7845")
     .build(WalletType.Naive);

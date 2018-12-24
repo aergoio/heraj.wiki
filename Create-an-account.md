@@ -40,7 +40,7 @@ final String password = "password";
 final Account account = aergoClient.getKeyStoreOperation().create(password);
 ```
 
-Or you can import private key with encryptd private key.
+Or you can import private key with encrypted private key.
 ```java
 // encrypted with "password"
 final EncryptedPrivateKey encryptedKey = EncryptedPrivateKey.of("47pArdc5PNS9HYY9jMMC7zAuHzytzsAuCYGm5jAUFuD3amQ4mQkvyUaPnmRVSPc2iWzVJpC9Z");

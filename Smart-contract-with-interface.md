@@ -79,8 +79,8 @@ public interface ValidInterface extends SmartContract {
 }
 ```
 
-It looks ordinary since lua setItem code is same. This is because lua is dynamically typed language whereas java is statically typed language. But if you write lua code quite well, use with a any type may lead to strange behavior. Java, a statically typed language, is helpful to prevent such a mistake.  
-Consider interface as an intention holder of smart contract writer (Writer : I write this code to use as a string!!, etc..) and a simple wrapper to the smart contract.
+It looks strange since lua setItem code are the same. This is because lua is dynamically typed language whereas java is statically typed language. But if you write lua code quite well, use with an any type may lead to strange behavior. Java, a statically typed language, is helpful to prevent such a mistake.  
+Consider interface as an intention holder of smart contract writer (Writer : I want this function to used with string argument!) and a simple wrapper to the smart contract.
 
 Run is simple. Just bind any _Wallet_ with unlocked key.
 ```

@@ -14,7 +14,7 @@ Writing interface is simple. Just use the supported with the following rule
 3. Interface method and argument count must be same as smart contract function.
 4. Interface must extend an interface `hera.contract.SmartContract`.
 
-Not let's make a interface. You have the following smart contract code written in lua.
+Now let's make a interface. You have the following smart contract code written in lua.
 ```lua
 function setNil(nilArg)
   system.setItem("nil", nilArg)

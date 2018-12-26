@@ -42,6 +42,6 @@ wallet.bindKeyStore(keyStore);
 
 ...
 
-// you have to call it to store stored key into local jus
+// you have to call it to store stored key into local jks
 wallet.storeKeyStore(keyStorePath, keyStorePasword);
 ```

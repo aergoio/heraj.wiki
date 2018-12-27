@@ -1,28 +1,30 @@
 To use wallet, you have to save key and unlock it.
 ```java
-final AergoKey key = new AergoKeyGenerator().create();
-final String password = "your_password";
+AergoKey key = new AergoKeyGenerator().create();
+String password = "your_password";
 wallet.saveKey(key, password);
 
-final Authentication auth = Authentication.of(key.getAddress(), password);
+Authentication auth = Authentication.of(key.getAddress(), password);
 wallet.unlock(auth);
 ```
 
 If a key is already saved, just unlock it.
 ```java
-final AccountAddress address = AccountAddress.of("your_address");
-final Authentication auth = Authentication.of(address , password);
+AccountAddress address = AccountAddress.of("your_address");
+String password = "your_password";
+Authentication auth = Authentication.of(address , password);
 wallet.unlock(auth);
 ```
 
 You can lock with the same authentication.
 ```java
 final AccountAddress address = AccountAddress.of("your_address");
+String password = "your_password";
 final Authentication auth = Authentication.of(address , password);
 wallet.lock(auth);
 ```
 
-If you are using _Secure_ type wallet, you have to store keystore to apply to local storage
+Note, if you are using _Secure_ type wallet, you have to store keystore to apply to local storage
 ```java
 final AergoKey key = new AergoKeyGenerator().create();
 final String password = "your_password";

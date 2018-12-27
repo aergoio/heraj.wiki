@@ -35,7 +35,7 @@ Wallet wallet = new WalletBuilder()
 
 java.security.KeyStore keyStore = java.security.KeyStore.getInstance("PKCS12");
 String keyStorePath = "your_store_path";
-String keyStorePasword = "your_store_password";
+String keyStorePassword = "your_store_password";
 try {
   keyStore.load(new FileInputStream(keyStorePath),
       keyStorePassword.toCharArray());

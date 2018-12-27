@@ -48,5 +48,5 @@ wallet.bindKeyStore(keyStore);
 
 You have to store the keystore to local to save the saved key information. If don't you may loss the saved key information.
 ```java
-wallet.storeKeyStore(keyStorePath, keyStorePasword);
+wallet.storeKeyStore(keyStorePath, keyStorePassword);
 ```

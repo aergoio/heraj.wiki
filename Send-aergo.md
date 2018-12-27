@@ -3,7 +3,9 @@ One of the most important thing is sending aergo. Aergo is money. So you have to
 2. Sign the raw transaction
 3. Commit signed transaction
 
-## Build transaction and commit
+You can send aergo by doing all the previous process. Preferred way is to just use a simple api method _send_.
+
+# Build transaction and commit
 
 Using account address
 ```java
@@ -38,7 +40,7 @@ Transaction signed = wallet.sign(rawTransaction);
 TxHash txHash = wallet.commit(signed);
 ```
 
-## Send
+# Send
 
 Using account address
 ```java

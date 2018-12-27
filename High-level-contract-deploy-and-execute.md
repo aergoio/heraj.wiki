@@ -1,4 +1,9 @@
-To get an information of writing smart contract, see [aergo smart contract](https://github.com/aergoio/aergo/wiki/smart-contract)
+Smart contract is an program which can be executed in aergochain. It's one of the important thing in blockchain. Once you write a smart contract and deploy it, smart contract execution result is deterministic - wherever you request an execution, the results are the same. In aergo, smart contract has 3 major part
+- Writing and deploy
+- Execute
+- Query
+
+Deployment and execution are making transaction whereas the query isn't. Writing smart contract is just to write executable code. For more information about writing smart contract, see [aergo smart contract](https://github.com/aergoio/aergo/wiki/smart-contract). Once you write it, you can deploy it. After deploy it you can execute or query by making innovation of execution or query. Execution and query are just done by calling function in smart contract code.   
 
 # Deploy
 
@@ -57,44 +62,53 @@ MbxrqKZgf824iddWhVpBC7sq14YRXemQemhQkBWJKE...
 Just read this and deploy it
 ```java
 String encodedContract = ... // something read logic eg. File, InputStream, ...
+
+// constructor arguments
 String deployKey = "deployKey";
 int deployIntVal = 123;
 String deployStringVal = "deployStringVal";
-final ContractDefinition contractDefinition = ContractDefinition.newBuilder()
+
+// making definition
+ContractDefinition contractDefinition = ContractDefinition.newBuilder()
     .encodedContract(encodedContract)
     .constructorArgs(deployKey, deployIntVal, deployStringVal)
     .build();
 
-final ContractTxHash deployTxHash = wallet.deploy(contractDefinition, Fee.getDefaultFee());
+// deploy transaction hash
+ContractTxHash deployTxHash = wallet.deploy(contractDefinition, Fee.getDefaultFee());
 
 // wait for next block to generate
 Thread.sleep(1500L);
 
 // check the receipt and get contract interface from contract address
-final ContractAddress contractAddress = wallet.getReceipt(deployTxHash).getContractAddress();
-final ContractInterface contractInterface = wallet.getContractInterface(contractAddress);
+ContractAddress contractAddress = wallet.getReceipt(deployTxHash).getContractAddress();
+ContractInterface contractInterface = wallet.getContractInterface(contractAddress);
 ```
 
-You can check the value set by constructor
+You can check the value set by constructor by making query invocation. 
 ```java
-final String queryFunction = "get";
-final ContractInvocation query = contractInterface.newInvocationBuilder()
+String queryFunction = "get";
+ContractInvocation query = contractInterface.newInvocationBuilder()
     .function(queryFunction)
     .args(deployKey)
     .build();
 
-final Data data = wallet.query(query).bind(Data.class);
+Data data = wallet.query(query).bind(Data.class);
+System.out.println(data);
 ```
 
 # Execute
 
 You can execute contract function using contract interface
 ```java
+// execution arguments
 String executeFunction = "set";
 String executeKey = "executeKey";
 int executeIntVal = 456;
 String executeStringVal = "executeStringVal";
-final ContractInvocation execute = contractInterface.newInvocationBuilder()
+
+// build invocation
+ContractInvocation execute = contractInterface.newInvocationBuilder()
     .function(executeFunction)
     .args(executeKey, executeIntVal, executeStringVal)
     .build();
@@ -104,11 +118,31 @@ wallet.execute(execute, Fee.getDefaultFee());
 // wait for next block to generate
 Thread.sleep(1500L);
 
-final String queryFunction = "get";
-final ContractInvocation query = contractInterface.newInvocationBuilder()
+// get execution result by making query invocation
+String queryFunction = "get";
+ContractInvocation query = contractInterface.newInvocationBuilder()
     .function(queryFunction)
     .args(deployKey)
     .build();
 
-final Data data = wallet.query(query).bind(Data.class);
+Data data = wallet.query(query).bind(Data.class);
+System.out.println(data);
+```
+
+# Query
+
+You already notice that contract query result is binded to java object. Since query result is in json format, you can bind it to java object with matching field name and type.
+
+You can query invocation using contractInterface
+```java
+// get execution result by making query invocation
+String queryFunction = "get";
+String someKey = "key";
+ContractInvocation query = contractInterface.newInvocationBuilder()
+    .function(queryFunction)
+    .args(someKey)
+    .build();
+
+Data data = wallet.query(query).bind(Data.class);
+System.out.println(data);
 ```

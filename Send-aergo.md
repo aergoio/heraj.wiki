@@ -3,9 +3,10 @@ One of the most important thing is sending aergo. Aergo is money. So you have to
 2. Sign the raw transaction
 3. Commit signed transaction
 
-You can do it with wallet api
+## Build transaction and commit
+
+Using account address
 ```java
-// assume wallet is created and unlocked
 AccountAddress recipient = AccountAddress.of("AmLbHdVs4dNpRzyLirs8cKdV26rPJJxpVXG1w2LLZ9pKfqAHHdyg");
 BytesValue payload = new Bytesvalue(new byte[0]);
 RawTransaction rawTransaction = RawTransaction.newBuilder()
@@ -20,7 +21,7 @@ Transaction signed = wallet.sign(rawTransaction);
 TxHash txHash = wallet.commit(signed);
 ```
 
-Or you can send aergo by recipient name
+Using account name
 ```java
 // assume wallet is created and unlocked
 String recipientName = "namenamename";
@@ -37,16 +38,18 @@ Transaction signed = wallet.sign(rawTransaction);
 TxHash txHash = wallet.commit(signed);
 ```
 
-It's too complicated. So, we provide a simple api **send**
+## Send
+
+Using account address
 ```java
-// with address
 AccountAddress recipient = AccountAddress.of("AmLbHdVs4dNpRzyLirs8cKdV26rPJJxpVXG1w2LLZ9pKfqAHHdyg");
 BytesValue payload = new Bytesvalue(new byte[] {1, 2, 3});
 wallet.send(recipient , Aer.of("100", Unit.GAER), Fee.of(Aer.of("100", Unit.AER), 5));
 wallet.send(recipient , Aer.of("100", Unit.GAER), Fee.of(Aer.of("100", Unit.AER), 5), payload);
 ```
+
+Using account name
 ```java
-// with name
 String recipientName = "namenamename";
 BytesValue payload = new Bytesvalue(new byte[] {1, 2, 3});
 wallet.send(recipientName , Aer.of("100", Unit.GAER), Fee.of(Aer.of("100", Unit.AER), 5));

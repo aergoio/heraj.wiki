@@ -1,265 +1,269 @@
 # AergoAsyncClient
 
-AergoAsyncClient is a error handling client with context. It use [ResultOrErrorFuture](https://github.com/aergoio/heraj/wiki/ResultOrErrorFuture) data structure.
-```java
-AergoAsyncClient aergoClient = new AergoClientBuilder()
-        .addStrategy(new NettyConnectStrategy("localhost:7845"))
-        .addStrategy(new SimpleTimeoutStrategy(10000L))
-        .buildAsync();
-```
-
-There are 5 type of operations.  
+AergoAsyncClient is a error handling client with context. It use [ResultOrErrorFuture](https://github.com/aergoio/heraj/wiki/ResultOrErrorFuture) data structure.  
+There are 6 type of operations.  
 * [AccountAsyncOperation](#AccountAsyncOperation)
-* [BlockAsyncOperation](#BlockAsyncOperation)
+* [KeyStoreAsyncOperation](#KeyStoreAsyncOperation)
+* [BlockAsyncOperation](#Blockoperation)
 * [BlockchainAsyncOperation](#BlockchainAsyncOperation)
 * [TransactionAsyncOperation](#TransactionAsyncOperation)
 * [ContractAsyncOperation](#ContractAsyncOperation)
 
+
 ## AccountAsyncOperation
 
-AccountAsyncOperation provides account-related operations with error handling.
-
-### list
-
-List addresses.
-```java
-ResultOrErrorFuture<List<AccountAddress>> listFuture = aergoClient.getAccountAsyncOperation();
-List<AccountAddress> addresses = listFuture.get().getResult();
-```
+AccountAsyncOperation provides account-related operations.
 
 ### getState
 
-Get state of an account.  
+Get state of an account
 ```java
-ResultOrErrorFuture<Account> accountFuture = aergoClient.getAccountAsyncOperation().create("password");
-Account account = accountFuture.get().getResult();
-ResultOrErrorFuture<AccountState> stateFuture = aergoClient.getAccountAsyncOperation().getState(account);
-AccountState accountState = stateFuture.get().getResult();
+// with account
+AccountAddress accountAddress = AccountAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
+Account account = new AccountFactory().create(accountAddress);
+AccountState accountState = aergoAsyncClient.getAccountAsyncOperation().getState(account).get.getResult();
+
+// with address
+AccountState accountState = aergoAsyncClient.getAccountAsyncOperation().getState(accountAddress).get.getResult();
 ```
 
-We can get state with account address.
+### createName
+
+Create an name for account
 ```java
-ResultOrErrorFuture<Account> accountFuture = aergoClient.getAccountAsyncOperation().create("password");
-Account account = accountFuture.get().getResult();
-ResultOrErrorFuture<AccountState> stateFuture = aergoClient.getAccountAsyncOperation().getState(account);
-AccountState accountState = stateFuture.get().getResult();
+AergoKey aergoKey = new AergoKeyGenerator().create();
+Account account = new AccountFactory().create(aergoKey);
+String name = "namenamename";
+TxHash createNameTxHash = aergoAsyncClient.getAccountAsyncOperation().createName(account, name, account.incrementAndGetNonce()).get.getResult();
 ```
 
-### lock
+### updateName
 
-Lock a server managed account.
+Update name owner
 ```java
-ResultOrErrorFuture<Account> accountFuture = aergoClient.getAccountAsyncOperation().create("password");
-Account account = accountFuture.get().getResult();
+AergoKey aergoKey = new AergoKeyGenerator().create();
+Account owner = new AccountFactory().create(aergoKey);
+String name = "namenamename";
+TxHash createNameTxHash = aergoAsyncClient.getAccountAsyncOperation().createName(owner, name, owner.incrementAndGetNonce()).get.getResult();
 
-ResultOrErrorFuture<Boolean> lockFuture = aergoClient.getAccountAsyncOperation().lock(Authentication.of(account.getAddress(), "password");
-// returns true
-boolean lockResult = lockFuture.get().getResult();
+AccountAddress newOwner = AccountAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
+TxHash updateNameTxHash = aergoAsyncClient.getAccountAsyncOperation().updateName(owner, name, newOwner, owner.incrementAndGetNonce()).get.getResult();
 ```
 
-This methods has no meaning when account is not stored in a server.
+### getNameOwner
+
+Get owner of an name
 ```java
-AergoKey key = new AergoKeyGenerator().create();
-Account account = ClientManagedAccount.of(key);
-
-ResultOrErrorFuture<Boolean> lockFuture = aergoClient.getAccountAsyncOperation().lock(Authentication.of(account.getAddress(), "password");
-// false since an address corresponding to key is not stored in a server
-boolean lockResult = lockFuture.get().getResult();
-```
-
-### unlock
-
-Unlock a server managed account.
-```java
-ResultOrErrorFuture<Account> accountFuture = aergoClient.getAccountAsyncOperation().create("password");
-Account account = accountFuture.get().getResult();
-
-ResultOrErrorFuture<Boolean> unlockFuture = aergoClient.getAccountAsyncOperation().unlock(Authentication.of(account.getAddress(), "password");
-// returns true
-boolean unlockResult = unlockFuture.get().getResult();
-```
-
-This methods has no meaning when account is not stored in server.
-```java
-AergoKey key = new AergoKeyGenerator().create();
-Account account = ClientManagedAccount.of(key).get().getResult();
-
-ResultOrErrorFuture<Boolean> unlockFuture = aergoClient.getAccountAsyncOperation().unlock(Authentication.of(account.getAddress(), "password");
-// false since an address corresponding to key is not stored in a server
-boolean unlockResult = unlockFuture.get().getResult();
+AergoKey aergoKey = new AergoKeyGenerator().create();
+Account owner = new AccountFactory().create(aergoKey);
+String name = "namenamename";
+TxHash createNameTxHash = aergoAsyncClient.getAccountAsyncOperation().createName(owner, name, owner.incrementAndGetNonce()).get.getResult();
+AccountAddress ownerAddress = aergoAsyncClient.getAccountAsyncOperation().getNameOwner(name).get.getResult();
 ```
 
 ### sign
 
-Sign a transaction.
+Sign a transaction
 ```java
-Transaction transaction = new Transaction();
-ResultOrErrorFuture<Boolean> future = aergoClient.getAccountAsyncOperation().sign(account, transaction).ifPresent(transaction::setSignature);
-future.get();
+AergoKey aergoKey = new AergoKeyGenerator().create();
+Account account = new AccountFactory().create(aergoKey);
+AccountAddress recipient = AccountAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
+RawTransaction rawTransaction = RawTransaction.newBuilder()
+    .from(account)
+    .to(recipient)
+    .amount(Aer.of("2", Unit.AERGO))
+    .nonce(account.incrementAndGetNonce())
+    .build();
+Transaction signed = aergoAsyncClient.getAccountAsyncOperation().sign(account, rawTransaction).get.getResult();
 ```
 
 ### verify
 
-Verify a transaction if account has signed or not.
+Verify a transaction if account has signed or not
 ```java
-Transaction transaction = new Transaction();
-
-ResultOrErrorFuture<Boolean> verifyFuture = aergoClient.getAccountAsyncOperation().verify(account, transaction);
-// true
-boolean verifyResult = verifyFuture.get().getResult();
+AergoKey aergoKey = new AergoKeyGenerator().create();
+Account account = new AccountFactory().create(aergoKey);
+AccountAddress recipient = AccountAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
+RawTransaction rawTransaction = RawTransaction.newBuilder()
+    .from(account)
+    .to(recipient)
+    .amount(Aer.of("2", Unit.AERGO))
+    .nonce(account.incrementAndGetNonce())
+    .build();
+Transaction signed = aergoAsyncClient.getAccountAsyncOperation().sign(account, rawTransaction).get.getResult();
+boolean verifyResult = aergoAsyncClient.getAccountAsyncOperation().verify(account, signed).get.getResult();
 ```
 
-```java
-Transaction transaction = new Transaction();
-aergoClient.getAccountAsyncOperation().sign(account, transaction).ifPresent(transaction::setSignature).get();
 
-ResultOrErrorFuture<Boolean> verifyFuture = aergoClient.getAccountAsyncOperation().verify(account, transaction);
-// false
-boolean verifyResult = verifyFuture.get().getResult();
+## KeyStoreAsyncOperation
+
+KeyStoreAsyncOperation provides server keystore related operations
+
+### list
+
+List addresses which stored in a server keystore
+```java
+List<AccountAddress> accounts = aergoAsyncClient.getKeyStoreAsyncOperation().list().get.getResult();
 ```
 
-### exportKey
+### create
 
-Export an encrypted private key with an key which passed by argument. This method has no meaning on client managed account.
+Create an account to the server keystore with password
 ```java
-ResultOrErrorFuture<Account> accountFuture = aergoClient.getAccountAsyncOperation().create("password");
-Account account = accountFuture.get().getResult();
-ResultOrErrorFuture<EncryptedPrivateKey> keyFuture = aergoClient.getAccountAsyncOperation()
-    .exportKey(Authentication.of(account.getAddress(), "password"));
-EncryptedPrivateKey encryptedPrivateKey = keyFuture.get().getResult();
+String password = "password";
+Account created = aergoAsyncClient.getKeyStoreAsyncOperation().create(password).get.getResult();
+```
+
+### lock
+
+Lock an account which stored in server keystore
+```java
+String password = "password";
+Account created = aergoAsyncClient.getKeyStoreAsyncOperation().create(password).get.getResult();
+Authentication authentication = Authentication.of(created.getAddress(), password);
+aergoAsyncClient.getKeyStoreAsyncOperation().unlock(authentication).get.getResult();
+```
+
+### unlock
+
+Unlock an account which stored in server keystore
+```java
+String password = "password";
+Account created = aergoAsyncClient.getKeyStoreAsyncOperation().create(password).get.getResult();
+Authentication authentication = Authentication.of(created.getAddress(), password);
+aergoAsyncClient.getKeyStoreAsyncOperation().unlock(authentication).get.getResult();
 ```
 
 ### importKey
 
-Import an encrypted private key.
+Import an encrypted private key with the encrypt password and new password
 ```java
-AergoKey key = new AergoKeyGenerator().create();
-EncryptedPrivateKey encryptedPrivateKey = key.getEncryptedPrivateKey("password");
-ResultOrErrorFuture<ServerManagedAccount> importFuture = aergoClient.getAccountAsyncOperation().importKey(encryptedPrivateKey, "password");
-ServerManagedAccount imported = importFuture.get().getResult();
+String encryptedPrivateKey = "encrypted_one";
+String password = "encrypt_password";
+String newPassword = "new_password_to_encrypt";
+EncryptedPrivateKey encryptedPrivateKey = EncryptedPrivateKey.of(encryptedPrivateKey);
+Account imported = aergoAsyncClient.getKeyStoreAsyncOperation().importKey(encryptedPrivateKey, password, newPassword).get.getResult();
 ```
 
+### exportKey
+
+Export an encrypted private key with an authentication
 ```java
-String encoded = "${encrypted_privatekey}"
-EncryptedPrivateKey encryptedPrivateKey = EncryptedPrivateKey.of(() -> encoded);
-ResultOrErrorFuture<ServerManagedAccount> importFuture = aergoClient.getAccountAsyncOperation().importKey(encryptedPrivateKey, "password");
-ServerManagedAccount imported = importFuture.get().getResult();
+AccountAddress accountAddress = AccountAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
+String password = "password";
+Authentication authentication = Authentication.of(accountAddress, password);
+EncryptedPrivateKey encryptedPrivateKey = aergoAsyncClient.getKeyStoreAsyncOperation().exportKey(authentication).get.getResult();
+String encoded = encryptedPrivateKey.getEncoded();
 ```
+
 
 ## BlockAsyncOperation
 
-BlockAsyncOperation provides block-related operations with error handling.
+BlockAsyncOperation provides block-related operations
 
 ### getBlock
 
-By block hash.
+By block hash
 ```java
-BlockHash hash = BlockHash.of(() -> "EBYw1GBqYzmgh9c8Mx3j8eoCRb4yGum5oadGpzMPQExM");
-ResultOrErrorFuture<Block> blockFuture = aergoClient.getBlockAsyncOperation().getBlock(hash);
-Block block = blockFuture.get().getResult();
+BlockHash hash = BlockHash.of("EBYw1GBqYzmgh9c8Mx3j8eoCRb4yGum5oadGpzMPQExM");
+Block block = aergoAsyncClient.getBlockAsyncOperation().getBlock(hash).get.getResult();
 ```
-By block height.
+
+By block height
 ```java
 long height = 10L;
-ResultOrErrorFuture<Block> blockFuture = aergoClient.getBlockAsyncOperation().getBlock(height);
-Block block = blockFuture.get().getResult();
+Block block = aergoAsyncClient.getBlockAsyncOperation().getBlock(height).get.getResult();
 ```
 
 ### listBlockHeaders
 
 `listBlockHeaders` operation do getting block header backward.  
-By hash and count.
+By hash and count
 ```java
-BlockHash hash = BlockHash.of(() -> "EBYw1GBqYzmgh9c8Mx3j8eoCRb4yGum5oadGpzMPQExM");
-ResultOrErrorFuture<List<BlockHeader>> blockHeaderFuture = aergoClient.getBlockAsyncOperation().listBlockHeaders(hash, 10);
-List<BlockHeader> blockHeaders = blockHeaderFuture.get().getResult();
+BlockHash hash = BlockHash.of("EBYw1GBqYzmgh9c8Mx3j8eoCRb4yGum5oadGpzMPQExM");
+List<BlockHeader> blockHeaders = aergoAsyncClient.getBlockAsyncOperation().listBlockHeaders(hash, 10).get.getResult();
 ```
 
-By height and count.
+By height and count
 ```java
 long height = 100L;
-ResultOrErrorFuture<List<BlockHeader>> blockHeaderFuture = aergoClient.getBlockAsyncOperation().listBlockHeaders(height, 10);
-List<BlockHeader> blockHeaders = blockHeaderFuture.get().getResult();
+List<BlockHeader> blockHeaders = aergoAsyncClient.getBlockAsyncOperation().listBlockHeaders(height, 10).get.getResult();
 ```
+
 
 ## BlockchainAsyncOperation
 
-BlockchainAsyncOperation provides blockchain-related operations with error handling.
+BlockchainAsyncOperation provides blockchain-related operations
 
 ### getBlockchainStatus
 
-Get blockchain status.
+Get blockchain status
 ```java
-ResultOrErrorFuture<BlockchainStatus> statusFuture = aergoClient.getBlockchainAsyncOperation().getBlockchainStatus();
-BlockchainStatus status = statusFuture.get().getResult();
+BlockchainStatus status = aergoAsyncClient.getBlockchainAsyncOperation().getBlockchainStatus().get.getResult();
 ```
 
 ### listPeers
 
-Get blockchain peers.
+Get blockchain peers of currently connected node
 ```java
-ResultOrErrorFuture<List<Peer>> peersFuture = aergoClient.getBlockchainAsyncOperation().listPeers();
-List<Peer> peers = peersFuture.get().getResult();
+List<Peer> peers = aergoAsyncClient.getBlockchainAsyncOperation().listPeers().get.getResult();
+```
+
+### listPeerMetrics
+
+Get peer metrics of currently connected node
+```java
+List<PeerMetric> peerMetrics = aergoAsyncClient.getBlockchainAsyncOperation().listPeerMetrics().get.getResult();
 ```
 
 ### getNodeStatus
 
-Get status of current connected node.
+Get status of currently connected node
 ```java
-ResultOrErrorFuture<NodeStatus> statusFuture = aergoClient.getBlockchainAsyncOperation().getNodeStatus();
-NodeStatus nodeStatus = statusFuture.get().getResult();
+NodeStatus nodeStatus = aergoAsyncClient.getBlockchainAsyncOperation().getNodeStatus().get.getResult();
 ```
+
 
 ## TransactionAsyncOperation
 
-TransactionAsyncOperation provides transaction-related operations with error handling.
+TransactionAsyncOperation provides transaction-related operations
 
 ### getTransaction
 
-Get transaction by hash.
+Get transaction by hash
 ```java
-TxHash txHash = TxHash.of(() -> "EBYw1GBqYzmgh9c8Mx3j8eoCRb4yGum5oadGpzMPQExM");
-ResultOrErrorFuture<Transaction> txFuture = aergoClient.getTransactionAsyncOperation().getTransaction(txHash);
-Transaction queried = txFuture.get().getResult();
-```
-
-If a transaction is not confirmed yet, `transaction.isConfirmed()` returns false;
-```java
-// not confirmed tx hash
-TxHash txHash = TxHash.of(() -> "EBYw1GBqYzmgh9c8Mx3j8eoCRb4yGum5oadGpzMPQExM");
-
-ResultOrErrorFuture<Transaction> txFuture = aergoClient.getTransactionAsyncOperation().getTransaction(txHash);
-// return false
-Transaction queried = txFuture.get().getResult();
+TxHash txHash = TxHash.of("EBYw1GBqYzmgh9c8Mx3j8eoCRb4yGum5oadGpzMPQExM");
+Transaction queried = aergoAsyncClient.getTransactionAsyncOperation().getTransaction(txHash).get.getResult();
 ```
 
 ### commit
 
 Commit transaction.
 ```java
-Transaction transaction = new Transaction();
-transaction.setNonce(account.nextNonce());
-transaction.setAmount(1L);
-transaction.setSender(account);
-...
-
-TxHash txHash = aergoClient.getTransactionAsyncOperation().commit(transaction).get().getResult();
+Account account = new AccountFactory().create(aergokKey);
+AccountAddress recipient = AccountAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
+RawTransaction rawTransaction = RawTransaction.newBuilder()
+    .from(account)
+    .to(recipient)
+    .amount(Aer.of("2", Unit.AERGO))
+    .nonce(account.incrementAndGetNonce())
+    .build();
+Transaction signed = aergoAsyncClient.getAccountAsyncOperation().sign(account, rawTransaction).get.getResult();
+TxHash txHash = aergoAsyncClient.getTransactionAsyncOperation().commit(signed).get.getResult();
 ```
 
 ### send
 
-Commit send transaction. This method automatically fill nonce and sign in a server. Valid only for server managed account. Make sure server managed account is unlocked.
+Commit send transaction. This method automatically fill nonce and sign in a server. This method is only applied for an account stored in server keystore.
 ```java
-ResultOrErrorFuture<Account> accountFuture = aergoClient.getAccountAsyncOperation().create(password);
-ServerManagedAccount sender = accountFuture.get().getResult();
-AccountAddress recipient = AccountAddress.of(() -> "AmLbHdVs4dNpRzyLirs8cKdV26rPJJxpVXG1w2LLZ9pKfqAHHdyg");
+String password = "password";
+Account account = aergoAsyncClient.getKeyStoreAsyncOperation().create(password).get.getResult();
+aergoAsyncClient.getKeyStoreAsyncOperation().unlock(Authentication.of(account.getAddress(), password)).get.getResult();
 
-...
-
-// assume a sender is unlocked
-ResultOrErrorFuture<TxHash> sendFuture =  aergoClient.getTransactionAsyncOperation().send(sender, recipient, 10L)
-TxHash txHash = sendFuture.get().getResult();
+AccountAddress recipient = AccountAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
+TxHash txHash = aergoAsyncClient.getTransactionAsyncOperation().send(account.getAddress(), recipient, Aer.of("2", Unit.AERGO)).get.getResult();
 ```
+
 
 ## ContractAsyncOperation
 
@@ -267,58 +271,60 @@ TxHash txHash = sendFuture.get().getResult();
 
 Deploy smart contract code.
 ```java
-// result of aergoluac  --payload ${your_contract}.lua
-String contractPayload = "${contract_payload}"
-ContractDefinition definition =
-    new ContractDefinition(() -> contractPayload, 32, "Someone");
-ContractTxHash deployTxHash = aergoClient.getContractAsyncOperation().deploy(account,
-    definition, Fee.of(1L, 1L)).get().getResult();
+AergoKey aergoKey = new AergoKeyGenerator().create();
+Account account = new AccountFactory().create(aergoKey);
+String encodedContract = "encoded_contract";
+ContractDefinition contractDefinition = ContractDefinition.newBuilder()
+    .encodedContract(encodedContract)
+    .build();
+ContractTxHash deployTxHash = aergoAsyncClient.getContractAsyncOperation().deploy(account, contractDefinition,
+      account.incrementAndGetNonce(), Fee.getDefaultFee()).get.getResult();
 ```
 
 ### getReceipt
 
 Get receipt of smart contract deploy/execute transaction.
 ```java
-ContractTxHash deployTxHash = aergoClient.getContractAsyncOperation().deploy(account,
-    definition, Fee.of(1L, 1L)).get().getResult();
-ContractTxReceipt definitionReceipt =
-    aergoClient.getContractAsyncOperation().getReceipt(deployTxHash).get().getResult();
-```
-```java
-ContractTxHash execTxHash = aergoClient.getContractAsyncOperation().execute(account,
-    execution, Fee.of(1L, 1L)).get().getResult();
-ContractTxReceipt execReceipt =
-    aergoClient.getContractAsyncOperation().getReceipt(execTxHash).get().getResult();
+ContractTxHash deployTxHash = aergoAsyncClient.getContractAsyncOperation().deploy(account, contractDefinition,
+      account.incrementAndGetNonce(), Fee.getDefaultFee()).get.getResult();
+ContractTxReceipt receipt = aergoAsyncClient.getContractAsyncOperation().getReceipt(deployTxHash).get.getResult();
 ```
 
 ### getContractInterface
 
 Get contract abi by contract address.
 ```java
-ContractTxReceipt definitionReceipt =
-    aergoClient.getContractAsyncOperation().getReceipt(deployTxHash).get().getResult();
-ContractAddress contractAddress = definitionReceipt.getContractAddress();
-ContractInterface contractInterface =
-    aergoClient.getContractAsyncOperation().getContractInterface(contractAddress).get().getResult();
+ContractTxHash deployTxHash = aergoAsyncClient.getContractAsyncOperation().deploy(account, contractDefinition,
+      account.incrementAndGetNonce(), Fee.getDefaultFee()).get.getResult();
+ContractTxReceipt receipt = aergoAsyncClient.getContractAsyncOperation().getReceipt(deployTxHash).get.getResult();
+ContractInterface contractInterface = aergoAsyncClient.getContractAsyncOperation().getContractInterface(receipt.getContractAddress()).get.getResult();
 ```
 
 ### execute
 
 Execute smart contract invocation.
 ```java
-// define contract execution
-ContractFunction executionFunction = contractInterface.findFunction("set").get();
-ContractInvocation execution =
-    ContractInvocation.of(contractAddress, executionFunction, "key1", "value");
-ContractTxHash executionTxHash = aergoClient.getContractAsyncOperation().execute(account,
-    execution, Fee.of(1L, 1L)).get().getResult();
+AergoKey aergoKey = new AergoKeyGenerator().create();
+Account account = new AccountFactory().create(aergoKey);
+
+ContractAddress contractAddress = ContractAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
+ContractInterface contractInterface = aergoAsyncClient.getContractAsyncOperation().getContractInterface(contractAddress).get.getResult();
+ContractInvocation execute = contractInterface.newInvocationBuilder()
+    .function("set")
+    .args(1, 2, 3)
+    .build().get.getResult();
+ContractTxHash executeTxHash = aergoAsyncClient.getContractAsyncOperation().execute(account, execute, account.incrementAndGetNonce(), Fee.getDefaultFee()).get.getResult();
 ```
 
 ### query
 
 Query smart contract status with a pre-defined contract function.
 ```java
-ContractFunction queryFunction = contractInterface.findFunction("get").get();
-ContractInvocation query = ContractInvocation.of(contractAddress, queryFunction, "key");
-ContractResult queryResult = aergoClient.getContractAsyncOperation().query(query).get().getResult();
+ContractAddress contractAddress = ContractAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
+ContractInterface contractInterface = aergoAsyncClient.getContractAsyncOperation().getContractInterface(contractAddress).get.getResult();
+ContractInvocation query = contractInterface.newInvocationBuilder()
+    .function("get")
+    .args("key")
+    .build();
+ContractResult result = aergoAsyncClient.getContractAsyncOperation().query(query).get.getResult();
 ```

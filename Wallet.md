@@ -133,6 +133,95 @@ ContractInvocation query = contractInterface.newBuilder()
 ContractResult result = wallet.query(query);
 ```
 
-# NonceManagable
+### NonceManagable
+
+Get currently binded account.
+```java
+Account account = wallet.getCurrentAccount();
+```
+
+### getCurrentAccountState
+
+Get state of currently binded account
+```java
+AccountState accountState = wallet.getCurrentAccountState()
+```
+
+### getRecentlyUsedNonce
+
+Get recently used nonce of currently binded account
+```java
+long nonce = wallet.getRecentlyUsedNonce();
+```
+
+### incrementAndGetNonce
+
+Increment and get nonce of currently binded account
+```java
+long nonce = wallet.incrementAndGetNonce();
+```
 
 # Wallet
+
+### bindKeyStore
+
+```java
+```
+
+### saveKey
+
+```java
+```
+
+### exportKey
+
+```java
+```
+
+### unlock
+
+```java
+```
+
+### lock
+
+```java
+```
+
+### storeKeyStore
+
+```java
+```
+
+### createName
+
+```java
+```
+
+### updateName
+
+```java
+```
+
+### updateName
+
+```java
+```
+
+
+### updateName
+
+```java
+```
+
+### updateName
+
+```java
+```
+
+### updateName
+
+```java
+```
+
+

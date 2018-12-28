@@ -25,7 +25,6 @@ This wiki consists of followings
     * [Data structure](https://github.com/aergoio/heraj/wiki/data-structure)
       * [ResultOrError](https://github.com/aergoio/heraj/wiki/resultorerror)
       * [ResultOrErrorFuture](https://github.com/aergoio/heraj/wiki/resultorerrorfuture)
-    * [Account](https://github.com/aergoio/heraj/wiki/account)
     * [Client configuration](https://github.com/aergoio/heraj/wiki/client_configuration)
     * [AergoClient](https://github.com/aergoio/heraj/wiki/aergoclient)
     * [AergoEitherClient](https://github.com/aergoio/heraj/wiki/aergoeitherclient)

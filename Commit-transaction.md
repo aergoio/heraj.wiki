@@ -1,3 +1,8 @@
+Commit transaction has 3 process
+1. Build raw transaction (from, to, amount, nonce, fee is necessary)
+2. Sign the raw transaction
+3. Commit signed transaction
+
 # With key holding account
 
 ```java

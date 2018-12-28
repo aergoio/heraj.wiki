@@ -1,239 +1,269 @@
 # AergoEitherClient
 
-AergoEitherClient is a error handling client with context. It use [ResultOrError](https://github.com/aergoio/heraj/wiki/ResultOrError) data structure.
-```java
-AergoEitherClient aergoClient = new AergoClientBuilder()
-        .addStrategy(new NettyConnectStrategy("localhost:7845"))
-        .addStrategy(new SimpleTimeoutStrategy(10000L))
-        .buildEither();
-```
-
-There are 5 type of operations.  
+AergoEitherClient is a error handling client with context. It use [ResultOrError](https://github.com/aergoio/heraj/wiki/ResultOrError) data structure.  
+There are 6 type of operations.  
 * [AccountEitherOperation](#AccountEitherOperation)
-* [BlockEitherOperation](#BlockEitherOperation)
+* [KeyStoreEitherOperation](#KeyStoreEitherOperation)
+* [BlockEitherOperation](#Blockoperation)
 * [BlockchainEitherOperation](#BlockchainEitherOperation)
 * [TransactionEitherOperation](#TransactionEitherOperation)
 * [ContractEitherOperation](#ContractEitherOperation)
 
+
 ## AccountEitherOperation
 
-AccountEitherOperation provides account-related operations with error handling.
-
-### list
-
-List addresses.
-```java
-List<AccountAddress> addresses = aergoClient.getAccountEitherOperation().list().getResult();
-```
+AccountEitherOperation provides account-related operations.
 
 ### getState
 
-Get state of an account.  
+Get state of an account
 ```java
-Account account = aergoClient.getAccountEitherOperation().create("password").getResult();
-AccountState accountState = aergoClient.getAccountEitherOperation().getState(account).getResult();
+// with account
+AccountAddress accountAddress = AccountAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
+Account account = new AccountFactory().create(accountAddress);
+AccountState accountState = aergoEitherClient.getAccountEitherOperation().getState(account).getResult();
+
+// with address
+AccountState accountState = aergoEitherClient.getAccountEitherOperation().getState(accountAddress).getResult();
 ```
 
-We can get state with account address.
+### createName
+
+Create an name for account
 ```java
-Account account = aergoClient.getAccountEitherOperation().create("password").getResult();
-AccountState accountState = aergoClient.getAccountEitherOperation().getState(account.getAddress()).getResult();
+AergoKey aergoKey = new AergoKeyGenerator().create();
+Account account = new AccountFactory().create(aergoKey);
+String name = "namenamename";
+TxHash createNameTxHash = aergoEitherClient.getAccountEitherOperation().createName(account, name, account.incrementAndGetNonce()).getResult();
 ```
 
-### lock
+### updateName
 
-Lock a server managed account.
+Update name owner
 ```java
-Account account = aergoClient.getAccountEitherOperation().create("password").getResult();
+AergoKey aergoKey = new AergoKeyGenerator().create();
+Account owner = new AccountFactory().create(aergoKey);
+String name = "namenamename";
+TxHash createNameTxHash = aergoEitherClient.getAccountEitherOperation().createName(owner, name, owner.incrementAndGetNonce()).getResult();
 
-// returns true
-boolean lockResult = aergoClient.getAccountEitherOperation().lock(Authentication.of(account.getAddress(), "password").getResult();
+AccountAddress newOwner = AccountAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
+TxHash updateNameTxHash = aergoEitherClient.getAccountEitherOperation().updateName(owner, name, newOwner, owner.incrementAndGetNonce()).getResult();
 ```
 
-This methods has no meaning when account is not stored in a server.
+### getNameOwner
+
+Get owner of an name
 ```java
-AergoKey key = new AergoKeyGenerator().create();
-Account account = ClientManagedAccount.of(key);
-
-// false since an address corresponding to key is not stored in a server
-boolean lockResult = aergoClient.getAccountEitherOperation().lock(Authentication.of(account.getAddress(), "password").getResult();
-```
-
-### unlock
-
-Unlock a server managed account.
-```java
-Account account = aergoClient.getAccountEitherOperation().create("password").getResult();
-
-// returns true
-boolean lockResult = aergoClient.getAccountEitherOperation().unlock(Authentication.of(account.getAddress(), "password").getResult();
-```
-
-This methods has no meaning when account is not stored in server.
-```java
-AergoKey key = new AergoKeyGenerator().create();
-Account account = ClientManagedAccount.of(key);
-
-// false since an address corresponding to key is not stored in a server
-boolean unlockResult = aergoClient.getAccountEitherOperation().unlock(Authentication.of(account.getAddress(), "password").getResult();
+AergoKey aergoKey = new AergoKeyGenerator().create();
+Account owner = new AccountFactory().create(aergoKey);
+String name = "namenamename";
+TxHash createNameTxHash = aergoEitherClient.getAccountEitherOperation().createName(owner, name, owner.incrementAndGetNonce()).getResult();
+AccountAddress ownerAddress = aergoEitherClient.getAccountEitherOperation().getNameOwner(name).getResult();
 ```
 
 ### sign
 
-Sign a transaction.
+Sign a transaction
 ```java
-Transaction transaction = new Transaction();
-aergoClient.getAccountEitherOperation().sign(account, transaction).ifPresent(transaction::setSignature);
+AergoKey aergoKey = new AergoKeyGenerator().create();
+Account account = new AccountFactory().create(aergoKey);
+AccountAddress recipient = AccountAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
+RawTransaction rawTransaction = RawTransaction.newBuilder()
+    .from(account)
+    .to(recipient)
+    .amount(Aer.of("2", Unit.AERGO))
+    .nonce(account.incrementAndGetNonce())
+    .build();
+Transaction signed = aergoEitherClient.getAccountEitherOperation().sign(account, rawTransaction).getResult();
 ```
 
 ### verify
 
-Verify a transaction if account has signed or not.
+Verify a transaction if account has signed or not
 ```java
-Transaction transaction = new Transaction();
-
-// throws exception
-aergoClient.getAccountEitherOperation().verify(account, transaction)
-    .getOrThrows(() -> new IllegalArgumentException("Transaction is not signed by account"));
+AergoKey aergoKey = new AergoKeyGenerator().create();
+Account account = new AccountFactory().create(aergoKey);
+AccountAddress recipient = AccountAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
+RawTransaction rawTransaction = RawTransaction.newBuilder()
+    .from(account)
+    .to(recipient)
+    .amount(Aer.of("2", Unit.AERGO))
+    .nonce(account.incrementAndGetNonce())
+    .build();
+Transaction signed = aergoEitherClient.getAccountEitherOperation().sign(account, rawTransaction).getResult();
+boolean verifyResult = aergoEitherClient.getAccountEitherOperation().verify(account, signed).getResult();
 ```
 
-```java
-Transaction transaction = new Transaction();
-aergoClient.getAccountEitherOperation().sign(account, transaction).ifPresent(transaction::setSignature);
 
-// do not throws exception
-aergoClient.getAccountEitherOperation().verify(account, transaction)
-    .getOrThrows(() -> new IllegalArgumentException("Transaction is not signed by account"));
+## KeyStoreEitherOperation
+
+KeyStoreEitherOperation provides server keystore related operations
+
+### list
+
+List addresses which stored in a server keystore
+```java
+List<AccountAddress> accounts = aergoEitherClient.getKeyStoreEitherOperation().list().getResult();
 ```
 
-### exportKey
+### create
 
-Export an encrypted private key with an key which passed by argument. This method has no meaning on client managed account.
+Create an account to the server keystore with password
 ```java
-Account account = aergoClient.getAccountEitherOperation().create("password");
-EncryptedPrivateKey encryptedPrivateKey = aergoClient.getAccountEitherOperation()
-    .exportKey(Authentication.of(account.getAddress(), "password")).getResult();
+String password = "password";
+Account created = aergoEitherClient.getKeyStoreEitherOperation().create(password).getResult();
+```
+
+### lock
+
+Lock an account which stored in server keystore
+```java
+String password = "password";
+Account created = aergoEitherClient.getKeyStoreEitherOperation().create(password).getResult();
+Authentication authentication = Authentication.of(created.getAddress(), password);
+aergoEitherClient.getKeyStoreEitherOperation().unlock(authentication).getResult();
+```
+
+### unlock
+
+Unlock an account which stored in server keystore
+```java
+String password = "password";
+Account created = aergoEitherClient.getKeyStoreEitherOperation().create(password).getResult();
+Authentication authentication = Authentication.of(created.getAddress(), password);
+aergoEitherClient.getKeyStoreEitherOperation().unlock(authentication).getResult();
 ```
 
 ### importKey
 
-Import an encrypted private key.
+Import an encrypted private key with the encrypt password and new password
 ```java
-AergoKey key = new AergoKeyGenerator().create();
-EncryptedPrivateKey encryptedPrivateKey = key.getEncryptedPrivateKey("password");
-ServerManagedAccount imported =
-    aergoClient.getAccountEitherOperation().importKey(encryptedPrivateKey, "password").getResult();
+String encryptedPrivateKey = "encrypted_one";
+String password = "encrypt_password";
+String newPassword = "new_password_to_encrypt";
+EncryptedPrivateKey encryptedPrivateKey = EncryptedPrivateKey.of(encryptedPrivateKey);
+Account imported = aergoEitherClient.getKeyStoreEitherOperation().importKey(encryptedPrivateKey, password, newPassword).getResult();
 ```
+
+### exportKey
+
+Export an encrypted private key with an authentication
 ```java
-String encoded = "${encrypted_privatekey}"
-EncryptedPrivateKey encryptedPrivateKey = EncryptedPrivateKey.of(() -> encoded);
-ServerManagedAccount imported =
-    aergoClient.getAccountEitherOperation().importKey(encryptedPrivateKey, "password").getResult();
+AccountAddress accountAddress = AccountAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
+String password = "password";
+Authentication authentication = Authentication.of(accountAddress, password);
+EncryptedPrivateKey encryptedPrivateKey = aergoEitherClient.getKeyStoreEitherOperation().exportKey(authentication).getResult();
+String encoded = encryptedPrivateKey.getEncoded();
 ```
+
 
 ## BlockEitherOperation
 
-BlockEitherOperation provides block-related operations with error handling.
+BlockEitherOperation provides block-related operations
 
 ### getBlock
 
-By block hash.
+By block hash
 ```java
-BlockHash hash = BlockHash.of(() -> "EBYw1GBqYzmgh9c8Mx3j8eoCRb4yGum5oadGpzMPQExM");
-Block block = aergoClient.getBlockEitherOperation().getBlock(hash).getResult();
+BlockHash hash = BlockHash.of("EBYw1GBqYzmgh9c8Mx3j8eoCRb4yGum5oadGpzMPQExM");
+Block block = aergoEitherClient.getBlockEitherOperation().getBlock(hash).getResult();
 ```
-By block height.
+
+By block height
 ```java
 long height = 10L;
-Block block = aergoClient.getBlockEitherOperation().getBlock(height).getResult();
+Block block = aergoEitherClient.getBlockEitherOperation().getBlock(height).getResult();
 ```
 
 ### listBlockHeaders
 
 `listBlockHeaders` operation do getting block header backward.  
-By hash and count.
+By hash and count
 ```java
-BlockHash hash = BlockHash.of(() -> "EBYw1GBqYzmgh9c8Mx3j8eoCRb4yGum5oadGpzMPQExM");
-List<BlockHeader> blockHeaders = aergoClient.getBlockEitherOperation().listBlockHeaders(hash, 10).getResult();
+BlockHash hash = BlockHash.of("EBYw1GBqYzmgh9c8Mx3j8eoCRb4yGum5oadGpzMPQExM");
+List<BlockHeader> blockHeaders = aergoEitherClient.getBlockEitherOperation().listBlockHeaders(hash, 10).getResult();
 ```
-By height and count.
+
+By height and count
 ```java
 long height = 100L;
-List<BlockHeader> blockHeaders = aergoClient.getBlockEitherOperation().listBlockHeaders(height, 10).getResult();
+List<BlockHeader> blockHeaders = aergoEitherClient.getBlockEitherOperation().listBlockHeaders(height, 10).getResult();
 ```
+
 
 ## BlockchainEitherOperation
 
-BlockchainEitherOperation provides blockchain-related operations with error handling.
+BlockchainEitherOperation provides blockchain-related operations
 
 ### getBlockchainStatus
 
-Get blockchain status.
+Get blockchain status
 ```java
-BlockchainStatus status = aergoClient.getBlockchainEitherOperation().getBlockchainStatus().getResult();
+BlockchainStatus status = aergoEitherClient.getBlockchainEitherOperation().getBlockchainStatus().getResult();
 ```
 
 ### listPeers
 
-Get blockchain peers.
+Get blockchain peers of currently connected node
 ```java
-List<Peer> peers = aergoClient.getBlockchainEitherOperation().listPeers().getResult();
+List<Peer> peers = aergoEitherClient.getBlockchainEitherOperation().listPeers().getResult();
+```
+
+### listPeerMetrics
+
+Get peer metrics of currently connected node
+```java
+List<PeerMetric> peerMetrics = aergoEitherClient.getBlockchainEitherOperation().listPeerMetrics().getResult();
 ```
 
 ### getNodeStatus
 
-Get status of current connected node.
+Get status of currently connected node
 ```java
-NodeStatus nodeStatus = aergoClient.getBlockchainEitherOperation().getNodeStatus().getResult();
+NodeStatus nodeStatus = aergoEitherClient.getBlockchainEitherOperation().getNodeStatus().getResult();
 ```
+
 
 ## TransactionEitherOperation
 
-TransactionEitherOperation provides transaction-related operations with error handling.
+TransactionEitherOperation provides transaction-related operations
 
 ### getTransaction
 
-Get transaction by hash.
+Get transaction by hash
 ```java
-TxHash txHash = TxHash.of(() -> "EBYw1GBqYzmgh9c8Mx3j8eoCRb4yGum5oadGpzMPQExM");
-Transaction queried = aergoClient.getTransactionEitherOperation().getTransaction(txHash).getResult();
-```
-
-If a transaction is not confirmed yet, `transaction.isConfirmed()` returns false;
-```java
-TxHash txHash = TxHash.of(() -> "EBYw1GBqYzmgh9c8Mx3j8eoCRb4yGum5oadGpzMPQExM"); // not confirmed tx hash
-// return false
-Transaction queried = aergoClient.getTransactionEitherOperation().getTransaction(txHash).getResult();
+TxHash txHash = TxHash.of("EBYw1GBqYzmgh9c8Mx3j8eoCRb4yGum5oadGpzMPQExM");
+Transaction queried = aergoEitherClient.getTransactionEitherOperation().getTransaction(txHash).getResult();
 ```
 
 ### commit
 
 Commit transaction.
 ```java
-Transaction transaction = new Transaction();
-transaction.setNonce(account.nextNonce());
-transaction.setAmount(1L);
-transaction.setSender(account);
-...
-
-// commit request
-TxHash txHash = aergoClient.getTransactionEitherOperation().commit(transaction).getResult();
+Account account = new AccountFactory().create(aergokKey);
+AccountAddress recipient = AccountAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
+RawTransaction rawTransaction = RawTransaction.newBuilder()
+    .from(account)
+    .to(recipient)
+    .amount(Aer.of("2", Unit.AERGO))
+    .nonce(account.incrementAndGetNonce())
+    .build();
+Transaction signed = aergoEitherClient.getAccountEitherOperation().sign(account, rawTransaction).getResult();
+TxHash txHash = aergoEitherClient.getTransactionEitherOperation().commit(signed).getResult();
 ```
-
 
 ### send
 
-Commit send transaction. This method automatically fill nonce and sign in a server. Valid only for server managed account. Make sure server managed account is unlocked.
+Commit send transaction. This method automatically fill nonce and sign in a server. This method is only applied for an account stored in server keystore.
 ```java
 String password = "password";
-ServerManagedAccount sender = aergoClient.getAccountEitherOperation().create(password);
-AccountAddress recipient = AccountAddress.of(() -> "AmLbHdVs4dNpRzyLirs8cKdV26rPJJxpVXG1w2LLZ9pKfqAHHdyg");
+Account account = aergoEitherClient.getKeyStoreEitherOperation().create(password).getResult();
+aergoEitherClient.getKeyStoreEitherOperation().unlock(Authentication.of(account.getAddress(), password)).getResult();
 
-...
-
-// assume sender is unlocked
-TxHash txHash = aergoClient.getTransactionEitherOperation().send(sender, recipient, 10L).getResult();
+AccountAddress recipient = AccountAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
+TxHash txHash = aergoEitherClient.getTransactionEitherOperation().send(account.getAddress(), recipient, Aer.of("2", Unit.AERGO)).getResult();
 ```
+
 
 ## ContractEitherOperation
 
@@ -241,58 +271,60 @@ TxHash txHash = aergoClient.getTransactionEitherOperation().send(sender, recipie
 
 Deploy smart contract code.
 ```java
-// result of aergoluac  --payload ${your_contract}.lua
-String contractPayload = "${contract_payload}"
-ContractDefinition definition =
-    new ContractDefinition(() -> contractPayload, 32, "Someone");
-ContractTxHash deployTxHash = aergoClient.getContractEitherOperation().deploy(account,
-    definition, Fee.of(1L, 1L)).getResult();
+AergoKey aergoKey = new AergoKeyGenerator().create();
+Account account = new AccountFactory().create(aergoKey);
+String encodedContract = "encoded_contract";
+ContractDefinition contractDefinition = ContractDefinition.newBuilder()
+    .encodedContract(encodedContract)
+    .build();
+ContractTxHash deployTxHash = aergoEitherClient.getContractEitherOperation().deploy(account, contractDefinition,
+      account.incrementAndGetNonce(), Fee.getDefaultFee()).getResult();
 ```
 
 ### getReceipt
 
 Get receipt of smart contract deploy/execute transaction.
 ```java
-ContractTxHash deployTxHash = aergoClient.getContractEitherOperation().deploy(account,
-    definition, Fee.of(1L, 1L)).getResult();
-ContractTxReceipt definitionReceipt =
-    aergoClient.getContractEitherOperation().getReceipt(deployTxHash).getResult();
-```
-```java
-ContractTxHash execTxHash = aergoClient.getContractEitherOperation().execute(account,
-    execution, Fee.of(1L, 1L)).getResult();
-ContractTxReceipt execReceipt =
-    aergoClient.getContractEitherOperation().getReceipt(execTxHash).getResult();
+ContractTxHash deployTxHash = aergoEitherClient.getContractEitherOperation().deploy(account, contractDefinition,
+      account.incrementAndGetNonce(), Fee.getDefaultFee()).getResult();
+ContractTxReceipt receipt = aergoEitherClient.getContractEitherOperation().getReceipt(deployTxHash).getResult();
 ```
 
 ### getContractInterface
 
 Get contract abi by contract address.
 ```java
-ContractTxReceipt definitionReceipt =
-    aergoClient.getContractEitherOperation().getReceipt(deployTxHash).getResult();
-ContractAddress contractAddress = definitionReceipt.getContractAddress();
-ContractInterface contractInterface =
-    aergoClient.getContractEitherOperation().getContractInterface(contractAddress).getResult();
+ContractTxHash deployTxHash = aergoEitherClient.getContractEitherOperation().deploy(account, contractDefinition,
+      account.incrementAndGetNonce(), Fee.getDefaultFee()).getResult();
+ContractTxReceipt receipt = aergoEitherClient.getContractEitherOperation().getReceipt(deployTxHash).getResult();
+ContractInterface contractInterface = aergoEitherClient.getContractEitherOperation().getContractInterface(receipt.getContractAddress()).getResult();
 ```
 
 ### execute
 
 Execute smart contract invocation.
 ```java
-// define contract execution
-ContractFunction executionFunction = contractInterface.findFunction("set").get();
-ContractInvocation execution =
-    ContractInvocation.of(contractAddress, executionFunction, "key1", "value");
-ContractTxHash executionTxHash = aergoClient.getContractEitherOperation().execute(account,
-    execution, Fee.of(1L, 1L)).getResult();
+AergoKey aergoKey = new AergoKeyGenerator().create();
+Account account = new AccountFactory().create(aergoKey);
+
+ContractAddress contractAddress = ContractAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
+ContractInterface contractInterface = aergoEitherClient.getContractEitherOperation().getContractInterface(contractAddress).getResult();
+ContractInvocation execute = contractInterface.newInvocationBuilder()
+    .function("set")
+    .args(1, 2, 3)
+    .build().getResult();
+ContractTxHash executeTxHash = aergoEitherClient.getContractEitherOperation().execute(account, execute, account.incrementAndGetNonce(), Fee.getDefaultFee()).getResult();
 ```
 
 ### query
 
 Query smart contract status with a pre-defined contract function.
 ```java
-ContractFunction queryFunction = contractInterface.findFunction("get").get();
-ContractInvocation query = ContractInvocation.of(contractAddress, queryFunction, "key");
-ContractResult queryResult = aergoClient.getContractEitherOperation().query(query).getResult();
+ContractAddress contractAddress = ContractAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
+ContractInterface contractInterface = aergoEitherClient.getContractEitherOperation().getContractInterface(contractAddress).getResult();
+ContractInvocation query = contractInterface.newInvocationBuilder()
+    .function("get")
+    .args("key")
+    .build();
+ContractResult result = aergoEitherClient.getContractEitherOperation().query(query).getResult();
 ```

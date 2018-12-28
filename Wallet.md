@@ -165,63 +165,194 @@ long nonce = wallet.incrementAndGetNonce();
 
 ### bindKeyStore
 
+Bind a _java.security.KeyStore to the wallet. This has meaning only for _Secure_ type wallet.
 ```java
+java.security.KeyStore keyStore = java.security.KeyStore.getInstance("PKCS12");
+keyStore.load(null, null);
 ```
 
 ### saveKey
 
+Save key to the keystore
 ```java
+AergoKey aergoKey = new AergoKeyGenerator().create();
+String password = "new_password";
+wallet.saveKey(aergoKey, password);
 ```
 
 ### exportKey
 
+Export an already saved key with an authentication
 ```java
+AergoKey aergoKey = new AergoKeyGenerator().create();
+String password = "new_password";
+wallet.saveKey(aergoKey, password);
+
+Authentication authentication = Authentication.of(aergoKey.getAddress(), password);
+wallet.exportKey(authentication)
 ```
 
 ### unlock
 
+Unlock a key in a keystore.
 ```java
+AergoKey aergoKey = new AergoKeyGenerator().create();
+String password = "new_password";
+wallet.saveKey(aergoKey, password);
+
+Authentication authentication = Authentication.of(aergoKey.getAddress(), password);
+wallet.unlock(authentication);
 ```
 
 ### lock
 
+Lock a key in a keystore.
 ```java
+AergoKey aergoKey = new AergoKeyGenerator().create();
+String password = "new_password";
+wallet.saveKey(aergoKey, password);
+
+Authentication authentication = Authentication.of(aergoKey.getAddress(), password);
+wallet.lock(authentication);
 ```
 
 ### storeKeyStore
 
+Store keystore as a file. This has meaning only for _Secure_ type wallet.
 ```java
+AergoKey aergoKey = new AergoKeyGenerator().create();
+String password = "new_password";
+wallet.saveKey(aergoKey, password);
+
+String keyStorePath = "~/store";
+String keyStorePassword = "keystore_password";
+wallet.storeKeyStore(keyStorePath, keyStorePassword);
 ```
 
 ### createName
 
+Create a name for currently binded account. Make sure currently binded account is unlocked.
 ```java
+Authentication authentication = Authentication.of(aergoKey.getAddress(), password);
+wallet.unlock(authentication);
+
+String name = "namenamename";
+TxHash namingTxHash = wallet.createName(name);
 ```
 
 ### updateName
 
+Change owner of already binded name. Make sure currently binded account is unlocked.
 ```java
+Authentication authentication = Authentication.of(aergoKey.getAddress(), password);
+wallet.unlock(authentication);
+
+String name = "namenamename";
+TxHash createNameTxHash = wallet.createName(name);
+AccountAddress newOwner = AccountAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
+TxHash updateNameTxHash = wallet.updateName(name, newOwner);
 ```
 
-### updateName
+### sign
 
+Sign with currently binded account. Make sure currently binded account is unlocked.
 ```java
+Authentication authentication = Authentication.of(aergoKey.getAddress(), password);
+wallet.unlock(authentication);
+
+AccountAddress recipient = AccountAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
+RawTransaction rawTransaction = RawTransaction.newBuilder()
+    .from(wallet.getCurrentAccount())
+    .to(recipient)
+    .amount(Aer.of("2", Unit.AERGO))
+    .nonce(wallet.incrementAndGetNonce())
+    .build();
+Transaction signed = wallet.sign(rawTransaction);
 ```
 
+### verify
 
-### updateName
-
+Verify with currently binded account. Make sure currently binded account is unlocked.
 ```java
+Authentication authentication = Authentication.of(aergoKey.getAddress(), password);
+wallet.unlock(authentication);
+
+AccountAddress recipient = AccountAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
+RawTransaction rawTransaction = RawTransaction.newBuilder()
+    .from(wallet.getCurrentAccount())
+    .to(recipient)
+    .amount(Aer.of("2", Unit.AERGO))
+    .nonce(wallet.incrementAndGetNonce())
+    .build();
+Transaction signed = wallet.sign(rawTransaction);
+boolean verifyResult = wallet.verify(signed);
 ```
 
-### updateName
+### send
 
+Send aergo using currently binded account. Make sure currently binded account is unlocked.
 ```java
+Authentication authentication = Authentication.of(aergoKey.getAddress(), password);
+wallet.unlock(authentication);
+
+AccountAddress recipient = AccountAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
+wallet.send(recipient, Aer.of("2", Unit.AERGO), Fee.getDefaultFee());
 ```
 
-### updateName
-
+Send aergo with payload using currently binded account. Make sure currently binded account is unlocked.
 ```java
+Authentication authentication = Authentication.of(aergoKey.getAddress(), password);
+wallet.unlock(authentication);
+
+AccountAddress recipient = AccountAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
+BytesValue payload = BytesValue.of(new byte[] {1, 2, 3});
+wallet.send(recipient, Aer.of("2", Unit.AERGO), Fee.getDefaultFee(), payload);
 ```
 
+### commit
 
+Commit signed transaction.
+```java
+Authentication authentication = Authentication.of(aergoKey.getAddress(), password);
+wallet.unlock(authentication);
+
+AccountAddress recipient = AccountAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
+RawTransaction rawTransaction = RawTransaction.newBuilder()
+    .from(wallet.getCurrentAccount())
+    .to(recipient)
+    .amount(Aer.of("2", Unit.AERGO))
+    .nonce(wallet.incrementAndGetNonce())
+    .build();
+Transaction signed = wallet.sign(rawTransaction);
+wallet.commit(signed);
+```
+
+### deploy
+
+Deploy smart contract. Make sure currently binded account is unlocked.
+```java
+Authentication authentication = Authentication.of(aergoKey.getAddress(), password);
+wallet.unlock(authentication);
+
+String encodedContract = "encoded_contract";
+ContractDefinition contractDefinition = ContractDefinition.newBuilder()
+    .encodedContract(encodedContract)
+    .build();
+ContractTxHash deployTxHash = wallet.deploy(contractDefinition, Fee.getDefaultFee());
+```
+
+### execute
+
+Execute smart contract. Make sure currently binded account is unlocked.
+```java
+Authentication authentication = Authentication.of(aergoKey.getAddress(), password);
+wallet.unlock(authentication);
+
+ContractAddress contractAddress = ContractAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
+ContractInterface contractInterface = wallet.getContractInterface(contractAddress);
+ContractInvocation execute = contractInterface.newInvocationBuilder()
+    .function("set")
+    .args(1, 2, 3)
+    .build();
+ContractTxHash executeTxHash = wallet.execute(execute, Fee.getDefaultFee());
+```

@@ -29,7 +29,7 @@ AergoEitherClient aergoClient = new AergoClientBuilder()
 
 Use _buildAsync_ method to build AergoAsyncClient
 ```java
-final AergoAsyncClient aergoClient = new AergoClientBuilder()
+AergoAsyncClient aergoClient = new AergoClientBuilder()
     .withNonBlockingConnect()
     .withEndpoint("localhost:7845")
     .withTimeout(1000L, TimeUnit.MILLISECONDS)

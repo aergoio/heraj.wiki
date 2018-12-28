@@ -126,7 +126,7 @@ ContractInterface contractInterface = wallet.getContractInterface(contractAddres
 
 Get block by height in backward.
 ```java
-ContractInvocation query = contractInterface.newBuilder()
+ContractInvocation query = contractInterface.newInvocationBuilder()
     .function("get")
     .args("key")
     .build();

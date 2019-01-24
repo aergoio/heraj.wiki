@@ -2,6 +2,7 @@
 
 The heraj project is a java implementation of hera. So, what's hera? Hera is a goddess in ancient Greek religion and myth who protects the argo ship (see the legend part of [argo wikipedia](https://en.wikipedia.org/wiki/Argo)). We use prefix _hera_ for all the aergo clients. We provide other _heraxx_ project for other language:
 * [javascript](https://github.com/aergoio/herajs)
+* [python](https://github.com/aergoio/herapy)
 
 This wiki consists of followings
 * [Getting started](https://github.com/aergoio/heraj/wiki/getting-started)
@@ -26,3 +27,4 @@ This wiki consists of followings
     * [AergoClient](https://github.com/aergoio/heraj/wiki/aergoclient)
 * [Examples](https://github.com/aergoio/heraj/wiki/examples)
 * [Javadoc](https://aergoio.github.io/heraj/)
+* [Release](https://github.com/aergoio/heraj/wiki/release)

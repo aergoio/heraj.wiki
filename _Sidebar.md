@@ -20,3 +20,4 @@
     * [AergoClient](https://github.com/aergoio/heraj/wiki/aergoclient)
 * [Examples](https://github.com/aergoio/heraj/wiki/examples)
 * [Javadoc](https://aergoio.github.io/heraj/)
+* [Release](https://github.com/aergoio/heraj/wiki/release)

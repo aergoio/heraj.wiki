@@ -1,0 +1,33 @@
+# Release process
+
+1. Make release/vx.x.x branch and checkout to it
+2. Update version to x.x.x in build.gradle and commit it
+3. Fix protobuf x.x version by tag
+4. Test api with aergo chain x.x version by integration test
+    1. If found bug, bugfix commit to release/vx.x.x branch; goto 4
+    2. If no bug founded, goto 5
+5. Update examples (make sure all the examples work)
+6. Pin tag vx.x.x
+7. Upload to bintray central (make sure bintray info is ready on ~/.gradle/gradle.properties)
+```sh
+> ./build.sh deploy
+```
+8. Write release notes and upload heraj-x.x.x.zip, heraj-x.x.x.tar.gz files
+```sh
+# Making heraj-x.x.x.zip and heraj-x.x.x.tar.gz files
+> ./build.sh pack
+> cd ./pack
+```
+9. Update [Javadoc](https://aergoio.github.io/heraj/javadoc/index.html)
+```sh
+> ./build.sh docs
+> cd ./build/heraj-doc
+> git add . && git commit
+```
+10. Merge release/vx.x.x branch to master, develop
+11. Checkout to develop and remove release/vx.x.x branch
+12. Update version to y.y.y-SNAPSHOT and commit it
+
+# Releases
+
+see [release page](https://github.com/aergoio/heraj/releases)

@@ -24,7 +24,7 @@
 > cd ./build/heraj-doc
 > git add . && git commit
 ```
-10. Update example link to x.x.x tag in wiki page
+10. Update wiki (api changes, example link)
 11. Merge release/vx.x.x branch to master, develop
 12. Checkout to develop and remove release/vx.x.x branch
 13. Update version to y.y.y-SNAPSHOT and commit it

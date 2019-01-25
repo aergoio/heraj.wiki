@@ -1,3 +1,5 @@
+# Build wallet
+
 Wallet an interface to use aergochain with keystore. You can save, export key and sign using wallet throughout keystore. And you can commit transaction, deploy/execute/query smart contract using wallet. Additionaly, you don't have to consider an nonce of account since wallet caches nonce and refresh if nonce error occurred.
 
 Wallet has 3 type distinguished by the way store aergo key

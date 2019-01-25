@@ -1,6 +1,8 @@
+# AergoClient configuration
+
 When building client, you can configure client.
 
-## addConfiguration
+### addConfiguration
 
 add configuration with key and value
 ```java
@@ -33,15 +35,6 @@ Connect to the node using okhttp
 ```java
 AergoClient aergoClient = new AergoClientBuilder()
    .withBlockingConnect()
-   .build();
-```
-
-### withTracking
-
-Use zipkin tracking
-```java
-AergoClient aergoClient = new AergoClientBuilder()
-   .withTracking()
    .build();
 ```
 

@@ -1,76 +1,58 @@
-# Create
 
-## Create with a key.
+# Create an account
 
-Create an account with a new aergo key.
+## Create with a key
+
+### Create a key
+
+We can create an new key or import exported one.
+
 ```java
+// create an new key
 AergoKey key = new AergoKeyGenerator().create();
-Account account = new AccountFactory().create(key);
+
+// import exported key. this key is encrypted with 'password'
+String exportedKey = "47pArdc5PNS9HYY9jMMC7zAuHzytzsAuCYGm5jAUFuD3amQ4mQkvyUaPnmRVSPc2iWzVJpC9Z"
+String decryptPassword = "password";
+AergoKey key = AergoKey.of(exportedKey, decryptPassword);
 ```
 
-Create an account with encrypted private key.
-```java
-// encrypted with key "password"
-String encodedEncryptedPrivateKey = "47pArdc5PNS9HYY9jMMC7zAuHzytzsAuCYGm5jAUFuD3amQ4mQkvyUaPnmRVSPc2iWzVJpC9Z"
-String password = "password";
+### Create an account
 
-// "password" should be same as a key used in encrypt
-AergoKey key = AergoKey.of(encodedEncryptedPrivateKey, password);
+We can create an account with a key.
+
+```java
 Account account = new AccountFactory().create(key);
 ```
 
 ## Create with address
 
-You can create an account with address.
+You can create an account with address. Create account is unable to sign unless its stored in a server keystore and its unlocked.
+
 ```java
 AccountAddress accountAddress = AccountAddress.of("AmLbHdVs4dNpRzyLirs8cKdV26rPJJxpVXG1w2LLZ9pKfqAHHdyg");
 Account account = new AccountFactory().create(accountAddress);
 ```
 
-## With server keystore
+## Export a private key
 
-Create account by saving key in the server keystore encrypted with password.
-```java
-AergoClient aergoClient = new AergoClientBuilder()
-      .addStrategy(new NettyConnectStrategy("localhost:7845"))
-      .addStrategy(new SimpleTimeoutStrategy(10000L))
-      .build();
+### From key
 
-String password = "password";
-Account account = aergoClient.getKeyStoreOperation().create(password);
-```
-
-Or you can import private key with encrypted private key.
-```java
-// encrypted with "password"
-EncryptedPrivateKey encryptedKey = EncryptedPrivateKey.of("47pArdc5PNS9HYY9jMMC7zAuHzytzsAuCYGm5jAUFuD3amQ4mQkvyUaPnmRVSPc2iWzVJpC9Z");
-
-// "password" is used to decrypt
-// "newpassword" is used to store encrypted private key with an encrypt key "newpassword".
-Account account = aergoClient.getAccountOperation().importKey(encryptedKey, "password", "newpassword");
-```
-
-# Export
-
-## From key
 We can export private key as encrypted private key with encrypt password.
+
 ```java
-Account account = ...;
+AergoKey key = new AergoKeyGenerator().create();
 String encryptPassword = "password";
-String encryptedKey = account.getKey().export(encryptPassword).getEncoded();
+String exported = key.export(encryptPassword).getEncoded();
 ```
 
-## From server keystore
+### From account
 
-We can export private key with authentication.
+We can export private key from account holding aergo key
+
 ```java
-AergoClient aergoClient = new AergoClientBuilder()
-      .addStrategy(new NettyConnectStrategy("localhost:7845"))
-      .addStrategy(new SimpleTimeoutStrategy(10000L))
-      .build();
-
-String password = "password";
-Account account = aergoClient.getKeyStoreOperation().create(password);
-String encryptedKey = aergoClient.getAccountOperation()
-        .exportKey(Authentication.of(account.getAddress(), password)).getEncoded();
+AergoKey key = new AergoKeyGenerator().create();
+Account account = new AccountFactory().create(key);
+String encryptPassword = "password";
+String exported = account.getKey().export(encryptPassword).getEncoded();
 ```

@@ -1,13 +1,19 @@
+# Contract deploy and execute
+
+## Smart contract
+
 Smart contract is an program which can be executed in aergochain. It's one of the important thing in blockchain. Once you write a smart contract and deploy it, smart contract execution result is deterministic - wherever you request an execution, the results are the same. In aergo, smart contract has 3 major part
-- Deploy
-- Execute
-- Query
+
+* Deploy
+* Execute
+* Query
 
 Deployment and execution are making transaction whereas the query isn't. Writing smart contract is just to write executable code. For more information about writing smart contract, see [aergo smart contract](https://github.com/aergoio/aergo/wiki/smart-contract). Once you write it, you can deploy it. After deploy it you can execute or query by making innovation of execution or query. Execution and query are just done by calling function in smart contract code.   
 
-# Deploy
+## Deploy
 
 You have the following smart contract code written in lua.
+
 ```lua
 function constructor(key, arg1, arg2)
   if key ~= nil then
@@ -27,6 +33,7 @@ abi.register(set, get)
 ```
 
 Which is modeling of the following object
+
 ```java
 public class Data {
 
@@ -53,15 +60,26 @@ public class Data {
 }
 ```
 
-You have to make smart contract code as a payload form with [_aergoluac_](https://github.com/aergoio/aergo/wiki/tools_aergoluac)
+You have to convert smart contract code to a payload form with [_aergoluac_](https://github.com/aergoio/aergo/wiki/tools_aergoluac)
+
 ```sh
 > aergoluac --payload contract.lua
 MbxrqKZgf824iddWhVpBC7sq14YRXemQemhQkBWJKE...
 ```
 
 Just read this and deploy it
+
 ```java
-String encodedContract = ... // something read logic eg. File, InputStream, ...
+// build wallet
+Wallet wallet = new WalletBuilder()
+    .withEndpoint("localhost:7845")
+    .build(WalletType.Naive);
+
+// bind key and unlock
+...
+
+// read encodedContract from a file
+String encodedContract = ...
 
 // constructor arguments
 String deployKey = "deployKey";
@@ -83,24 +101,52 @@ Thread.sleep(1500L);
 // check the receipt and get contract interface from contract address
 ContractAddress contractAddress = wallet.getReceipt(deployTxHash).getContractAddress();
 ContractInterface contractInterface = wallet.getContractInterface(contractAddress);
+
+// close wallet
+wallet.close();
 ```
 
-You can check the value set by constructor by making query invocation. 
+You can check the value set by constructor by making query invocation.
+
 ```java
+// build wallet
+Wallet wallet = new WalletBuilder()
+    .withEndpoint("localhost:7845")
+    .build(WalletType.Naive);
+
+// bind key and unlock
+...
+
+// building query invocation
 String queryFunction = "get";
 ContractInvocation query = contractInterface.newInvocationBuilder()
     .function(queryFunction)
     .args(deployKey)
     .build();
 
-Data data = wallet.query(query).bind(Data.class);
-System.out.println(data);
+// query request
+ContractResult query = wallet.query(query);
+
+// bind query data to java object
+Data data = query.bind(Data.class);
+
+// close wallet
+wallet.close();
 ```
 
 # Execute
 
 You can execute contract function using contract interface
+
 ```java
+// build wallet
+Wallet wallet = new WalletBuilder()
+    .withEndpoint("localhost:7845")
+    .build(WalletType.Naive);
+
+// bind key and unlock
+...
+
 // execution arguments
 String executeFunction = "set";
 String executeKey = "executeKey";
@@ -113,28 +159,41 @@ ContractInvocation execute = contractInterface.newInvocationBuilder()
     .args(executeKey, executeIntVal, executeStringVal)
     .build();
 
+// execute invocation
 wallet.execute(execute, Fee.getDefaultFee());
 
 // wait for next block to generate
 Thread.sleep(1500L);
 
-// get execution result by making query invocation
+// building query invocation
 String queryFunction = "get";
 ContractInvocation query = contractInterface.newInvocationBuilder()
     .function(queryFunction)
-    .args(executeKey)
+    .args(deployKey)
     .build();
 
-Data data = wallet.query(query).bind(Data.class);
-System.out.println(data);
+// query request
+ContractResult query = wallet.query(query);
+
+// bind query data to java object
+Data data = query.bind(Data.class);
+
+// close wallet
+wallet.close();
 ```
 
 # Query
 
-You already saw the way binding contract query result to java object. Since query result is in json format, you can bind it to java object with matching field name and type.
+You already have seen the way binding contract query result to java object. Since query result is in json format, you can bind it to java object with matching field name and type.
 
-You can make query invocation using contractInterface
 ```java
+// build wallet
+Wallet wallet = new WalletBuilder()
+    .withEndpoint("localhost:7845")
+    .build(WalletType.Naive);
+
+// in query you don't have to unlock account since query is not a transaction
+
 // get execution result by making query invocation
 String queryFunction = "get";
 String someKey = "key";
@@ -143,7 +202,9 @@ ContractInvocation query = contractInterface.newInvocationBuilder()
     .args(someKey)
     .build();
 
-// Data class must be same as json format 
+// Data class must be same as json format
 Data data = wallet.query(query).bind(Data.class);
-System.out.println(data);
+
+// close wallet
+wallet.close();
 ```

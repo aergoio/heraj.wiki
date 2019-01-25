@@ -1,6 +1,7 @@
 * [Build aergo client](https://github.com/aergoio/heraj/wiki/build-aergo-client)
+* [Block, Node Lookup](https://github.com/aergoio/heraj/wiki/low-level-block-and-node-lookup)
 * [Create an account](https://github.com/aergoio/heraj/wiki/create-an-account)
-* [Lookup](https://github.com/aergoio/heraj/wiki/low-level-lookup)
+* [Using server keystore](https://github.com/aergoio/heraj/wiki/using-server-keystore)
 * [Commit transaction](https://github.com/aergoio/heraj/wiki/commit-transaction)
 * [Staking / Voting](https://github.com/aergoio/heraj/wiki/low-level-staking-voting)
 * [Contract deploy and execute](https://github.com/aergoio/heraj/wiki/low-level-contract-deploy-and-execute)

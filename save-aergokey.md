@@ -1,33 +1,32 @@
-# Save key and unlock account
+# Save aergokey
 
 To use wallet, you have to save key and unlock it.
+
+## Save
+
+_Naive_, _ServerKeyStore_ wallet.
+
 ```java
+// build wallet
+Wallet wallet = new WalletBuilder()
+    .withEndpoint("localhost:7845")
+    .build(WalletType.Naive); // or WalletType.ServerKeyStore
+
+// make an new aergo key and save it
 AergoKey key = new AergoKeyGenerator().create();
-String password = "your_password";
+String password = "password";
 wallet.saveKey(key, password);
-
-Authentication auth = Authentication.of(key.getAddress(), password);
-wallet.unlock(auth);
 ```
 
-If a key is already saved, just unlock it.
-```java
-AccountAddress address = AccountAddress.of("your_address");
-String password = "your_password";
-Authentication auth = Authentication.of(address , password);
-wallet.unlock(auth);
-```
+_Secure_ wallet.
 
-You can lock with the same authentication.
 ```java
-AccountAddress address = AccountAddress.of("your_address");
-String password = "your_password";
-Authentication auth = Authentication.of(address , password);
-wallet.lock(auth);
-```
+// build wallet
+Wallet wallet = new WalletBuilder()
+    .withEndpoint("localhost:7845")
+    .build(WalletType.Secure);
 
-Note, if you are using _Secure_ type wallet, you have to store keystore to apply to local storage
-```java
+// load keystore
 java.security.KeyStore keyStore = java.security.KeyStore.getInstance("PKCS12");
 String keyStorePath = "your_store_path";
 String keyStorePassword = "your_store_password";
@@ -38,16 +37,66 @@ try {
   // make keystore if not exists
   keyStore.load(null, keyStorePassword.toCharArray());
 }
+
+// bind keystore
 wallet.bindKeyStore(keyStore);
 
+// make an new aergo key and save it
 AergoKey key = new AergoKeyGenerator().create();
 String password = "your_password";
 wallet.saveKey(key, password);
+```
 
+## Unlock, Lock
+
+You can unlock or lock with authentication which used in storing key.
+
+```java
+// build wallet
+Wallet wallet = ...
+
+// make authentication here, address is an account address of stored key
+AccountAddress address = AccountAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
+String password = "password";
+Authentication authentication  = Authentication.of(address, password);
+
+// unlock account to use it
+wallet.unlock(authentication);
+
+// do your logic
 ...
 
-// do this
+// lock account
+wallet.lock(authentication);
+
+// close wallet
+wallet.close();
+```
+
+## Store keystore information
+
+In case of _Naive_ type, storing has no meaning. All the keystore informations are remove on program exit. For the _ServerKeyStore_ case, all key informations are automatically stored in server keystore. You don't have to do something. But in **_Secure_** case, you have to store it explicitly.
+
+```java
+// build wallet
+Wallet wallet = new WalletBuilder()
+    .withEndpoint("localhost:7845")
+    .build(WalletType.Secure);
+
+// assume keystore is binded
+...
+
+// make an new aergo key and save it
+...
+
+// do your logic
+...
+
+// store keystore information
 String keyStorePath = "your_store_path";
 String keyStorePasword = "your_store_password";
 wallet.storeKeyStore(keyStorePath, keyStorePasword);
+
+// close wallet
+wallet.close();
 ```

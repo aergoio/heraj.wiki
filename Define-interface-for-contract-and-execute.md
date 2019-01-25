@@ -53,21 +53,21 @@ Which can be executed by the following interface. The interface method name, met
 ```java
 public interface SmartContractInterface extends SmartContract {
   
-  // mapped to contract set function (execute)
-  void set(final String key, final int intVal, final String stringVal);
+  // mapped to contract 'set' function (execute)
+  void set(String key, int intVal, String stringVal);
 
-  // mapped to contract set function (query)
-  Data get(final String key);
+  // mapped to contract 'get' function (query)
+  Data get(String key);
 
 }
 ```
 
 Writing interface must follow the following rule
-1. Any method with with return type _void_ is considered as smart contract execution (make a transaction).
-2. Any method with return type is considered as smart contract query (not a transaction).
-3. Interface method and argument count must be same as smart contract function.
-4. Interface must extend an interface `hera.contract.SmartContract`.
-5. Never use the method of `hera.contract.SmartContract` in your interface. (Overloading is possible. Just NOT override it. That will be not work since those methods are considered as special method).
+1. Any method **without return (return void)** is considered as **smart contract execution** (make a transaction).
+2. Any method **with return type** is considered as **smart contract query** (doesn't make a transaction).
+3. Interface **method and argument count** must be **same as lua code**.
+4. Interface **must extend an interface `hera.contract.SmartContract`**.
+5. Never use **the method of `hera.contract.SmartContract`** in your interface. (Overloading is possible. Just **NOT override it**. That will not work since those methods are considered as special method).
 
 
 # Build and execute
@@ -79,19 +79,14 @@ Wallet wallet = new WalletBuilder()
     .withNonBlockingConnect()
     .build(WalletType.Naive);
 
-// create an account
+// bind a key
 AergoKey key = new AergoKeyGenerator().create();
 String password = "password";
 wallet.saveKey(key, password);
-```
 
-Since smart contract interface invocation is invocation via wallet interface internally, you should unlock wallet before use it.
-```java
+// Since we use wallet to call smart contract interface, you should unlock wallet before use it.
 wallet.unlock(Authentication.of(key.getAddress(), password));
-```
 
-You have to bind wallet to the smart contract interface to innovate it. 
-```java
 // make dynamic proxy with interface
 SmartContractInterface contract =
     new SmartContractFactory().create(SmartContractInterface.class, contractAddress);

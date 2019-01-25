@@ -1,11 +1,6 @@
 # Build aergo client
 
-AergoClient has 3 type
-* [AergoClient](https://github.com/aergoio/heraj/wiki/aergoclient)
-* [AergoEitherClient](https://github.com/aergoio/heraj/wiki/aergoeitherclient)
-* [AergoAsyncClient](https://github.com/aergoio/heraj/wiki/aergoasyncclient)
-
-Building any type of client is almost same. The only difference is what method is used to build client.
+We can build aergoclient with `AergoClientBuilder`
 
 ## Build
 

@@ -1,5 +1,5 @@
 Smart contract is an program which can be executed in aergochain. It's one of the important thing in blockchain. Once you write a smart contract and deploy it, smart contract execution result is deterministic - wherever you request an execution, the results are the same. In aergo, smart contract has 3 major part
-- Writing and deploy
+- Deploy
 - Execute
 - Query
 
@@ -122,7 +122,7 @@ Thread.sleep(1500L);
 String queryFunction = "get";
 ContractInvocation query = contractInterface.newInvocationBuilder()
     .function(queryFunction)
-    .args(deployKey)
+    .args(executeKey)
     .build();
 
 Data data = wallet.query(query).bind(Data.class);
@@ -131,9 +131,9 @@ System.out.println(data);
 
 # Query
 
-You already notice that contract query result is binded to java object. Since query result is in json format, you can bind it to java object with matching field name and type.
+You already saw the way binding contract query result to java object. Since query result is in json format, you can bind it to java object with matching field name and type.
 
-You can query invocation using contractInterface
+You can make query invocation using contractInterface
 ```java
 // get execution result by making query invocation
 String queryFunction = "get";
@@ -143,6 +143,7 @@ ContractInvocation query = contractInterface.newInvocationBuilder()
     .args(someKey)
     .build();
 
+// Data class must be same as json format 
 Data data = wallet.query(query).bind(Data.class);
 System.out.println(data);
 ```

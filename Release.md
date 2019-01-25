@@ -8,8 +8,10 @@
     2. If no bug founded, goto 5
 5. Update examples (make sure all the examples work), README.md files
 6. Pin tag vx.x.x
-7. Upload to bintray central (make sure bintray info is ready on ~/.gradle/gradle.properties)
+7. Upload to bintray central
 ```sh
+# make sure bintray info is ready on ~/.gradle/gradle.properties
+# after deploy it, login to bintray and click publish button 
 > ./build.sh deploy
 ```
 8. Write release notes and upload heraj-x.x.x.zip, heraj-x.x.x.tar.gz files

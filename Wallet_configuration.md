@@ -1,3 +1,5 @@
+# Wallet configuration
+
 When building wallet, you can configure wallet.
 
 ### addConfiguration
@@ -33,15 +35,6 @@ Connect to the node using okhttp
 ```java
 Wallet wallet = new WalletBuilder()
    .withBlockingConnect()
-   .build();
-```
-
-### withTracking
-
-Use zipkin tracking
-```java
-Wallet wallet = new WalletBuilder()
-   .withTracking()
    .build();
 ```
 

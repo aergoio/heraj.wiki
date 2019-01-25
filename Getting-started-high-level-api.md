@@ -1,6 +1,6 @@
 * [Build wallet](https://github.com/aergoio/heraj/wiki/build-wallet)
-* [Save key and unlock account](https://github.com/aergoio/heraj/wiki/save-key-and-unlock-account)
-* [Lookup](https://github.com/aergoio/heraj/wiki/high-level-lookup)
+* [Block, Node Lookup](https://github.com/aergoio/heraj/wiki/high-level-block-and-node-lookup)
+* [Save AergoKey](https://github.com/aergoio/heraj/wiki/save-aergokey)
 * [Send aergo](https://github.com/aergoio/heraj/wiki/send-aergo)
 * [Staking / Voting](https://github.com/aergoio/heraj/wiki/high-level-staking-voting)
 * [Contract deploy and execute](https://github.com/aergoio/heraj/wiki/high-level-contract-deploy-and-execute)

@@ -1,8 +1,11 @@
+# Define interface for contract
+
 We provide a module to execute smart contract just like other java interface. It you write an interface according to your smart contract function exactly, you can execute it just like other function call via wallet. It uses dynamic proxy with user-defined interface internally.
 
-# Writing an interface
+## Writing an interface
 
 You have the following smart contract code written in lua.
+
 ```lua
 function constructor(key, arg1, arg2)
   if key ~= nil then
@@ -52,7 +55,7 @@ Which can be executed by the following interface. The interface method name, met
 
 ```java
 public interface SmartContractInterface extends SmartContract {
-  
+
   // mapped to contract 'set' function (execute)
   void set(String key, int intVal, String stringVal);
 
@@ -69,14 +72,12 @@ Writing interface must follow the following rule
 4. Interface **must extend an interface `hera.contract.SmartContract`**.
 5. Never use **the method of `hera.contract.SmartContract`** in your interface. (Overloading is possible. Just **NOT override it**. That will not work since those methods are considered as special method).
 
+## Bind and execute
 
-# Build and execute
-
-You need wallet to use smart contract interface
 ```java
+// build wallet
 Wallet wallet = new WalletBuilder()
-    .withEndpoint(hostname)
-    .withNonBlockingConnect()
+    .withEndpoint("localhost:7845")
     .build(WalletType.Naive);
 
 // bind a key
@@ -88,10 +89,10 @@ wallet.saveKey(key, password);
 wallet.unlock(Authentication.of(key.getAddress(), password));
 
 // make dynamic proxy with interface
-SmartContractInterface contract =
-    new SmartContractFactory().create(SmartContractInterface.class, contractAddress);
+SmartContractInterface contract = new SmartContractFactory()
+        .create(SmartContractInterface.class, contractAddress);
 
-// you need to bind wallet. assume wallet is unlocked
+// you need to bind wallet
 contract.bind(wallet);
 
 // run by interface : execute
@@ -105,4 +106,7 @@ contract.set("execKey2", 70, "execute");
 // run by interface : query
 Data executeResult = contract.get("execKey1");
 System.out.println("Execute result: " + executeResult);
+
+// close wallet
+wallet.close();
 ```

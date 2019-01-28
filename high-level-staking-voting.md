@@ -48,6 +48,9 @@ wallet.unstake(Aer.of("100", Unit.AERGO));
 // wait for next block to generate
 Thread.sleep(1500L);
 
+// get staking info
+StakingInfo stakingInfo = wallet.getStakingInfo();
+
 // show staked 0 aergo amount
 System.out.println(stakingInfo);
 

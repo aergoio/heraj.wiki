@@ -1,7 +1,7 @@
 # Release process
 
 1. Make release/vx.x.x branch and checkout to it
-2. Update version to x.x.x in build.gradle and commit it
+2. Update version to x.x.x in gradle.properties and commit it
 3. Fix protobuf x.x version by tag
 4. Test api with aergo chain x.x version by integration test
     1. If found bug, bugfix commit to release/vx.x.x branch; goto 4

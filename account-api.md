@@ -1,1 +1,0 @@
-[Account](https://aergoio.github.io/heraj/javadoc/hera/api/model/Account.html)

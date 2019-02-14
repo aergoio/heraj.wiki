@@ -7,7 +7,7 @@
     1. If found bug, bugfix commit to release/vx.x.x branch; goto 4
     2. If no bug founded, goto 5
 5. Update examples (make sure all the examples work), README.md files
-6. Pin tag vx.x.x
+6. Pin tag vx.x.x & push it
 7. Upload to bintray central
 ```sh
 # make sure bintray info is ready on ~/.gradle/gradle.properties

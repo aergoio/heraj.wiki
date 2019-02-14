@@ -10,7 +10,8 @@
 6. Pin tag vx.x.x & push it
 7. Upload to bintray central
 ```sh
-# make sure bintray info(systemProp.bintrayUser, systemProp.bintrayKey) is ready on ~/.gradle/gradle.properties
+# make sure bintray info(systemProp.bintrayUser, systemProp.bintrayKey) 
+# is ready on ~/.gradle/gradle.properties
 # after deploy it, login to bintray and click publish button 
 > ./build.sh deploy
 ```

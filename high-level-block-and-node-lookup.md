@@ -20,7 +20,7 @@ long bestBlockHeight = wallet.getBestBlockHeight();
 wallet.close();
 ```
 
-## Lookup block
+## Lookup block info
 
 ```java
 // build wallet
@@ -28,33 +28,26 @@ Wallet wallet = new WalletBuilder()
     .withEndpoint("localhost:7845")
     .build(WalletType.Naive);
 
-// get block by hash
 BlockHash blockHash = BlockHash.of("EBYw1GBqYzmgh9c8Mx3j8eoCRb4yGum5oadGpzMPQExM");
-Block blockByhash = wallet.getBlock(blockHash);
-
-// get block by height
 long blockHeight = 100L;
-Block blockByHeight = wallet.getBlock(blockHeight);
 
-// close wallet
-wallet.close();
-```
+// get block header by hash
+BlockHeader blockHeadersByHash = wallet.getBlockHeader(blockHash);
 
-## Lookup block headers
-
-```java
-// build wallet
-Wallet wallet = new WalletBuilder()
-    .withEndpoint("localhost:7845")
-    .build(WalletType.Naive);
+// get block header by height
+BlockHeader blockHeaderByHeight = wallet.getBlockHeader(blockHeight);
 
 // list 10 block headers from corresponding block in backword
-BlockHash blockHash = BlockHash.of("EBYw1GBqYzmgh9c8Mx3j8eoCRb4yGum5oadGpzMPQExM");
 List<BlockHeader> blockHeadersByHash = wallet.listBlockHeaders(blockHash, 10);
 
 // list 10 block headers from corresponding block in backword
-long blockHeight = 100L;
 List<BlockHeader> blockHeadersByHeight = wallet.listBlockHeaders(blockHeight, 10);
+
+// get block by hash
+Block blockByhash = wallet.getBlock(blockHash);
+
+// get block by height
+Block blockByHeight = wallet.getBlock(blockHeight);
 
 // close wallet
 wallet.close();
@@ -67,6 +60,9 @@ wallet.close();
 Wallet wallet = new WalletBuilder()
     .withEndpoint("localhost:7845")
     .build(WalletType.Naive);
+
+// get chain info of connected node
+ChainInfo chainInfo = wallet.getChainInfo();
 
 // get metrics of connected node
 NodeStatus nodeStatus = wallet.getNodeStatus();

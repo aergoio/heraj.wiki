@@ -200,6 +200,40 @@ String encoded = encryptedPrivateKey.getEncoded();
 
 BlockOperation provides block-related operations.
 
+### getBlockHeader
+
+By block hash.
+
+```java
+BlockHash hash = BlockHash.of("EBYw1GBqYzmgh9c8Mx3j8eoCRb4yGum5oadGpzMPQExM");
+BlockHeader blockHeader = aergoClient.getBlockOperation().getBlockHeader(hash);
+```
+
+By block height.
+
+```java
+long height = 100L;
+BlockHeader blockHeader = aergoClient.getBlockOperation().getBlockHeader(height);
+```
+
+### listBlockHeaders
+
+`listBlockHeaders` operation is to get block headers in backward.
+
+By hash and count.
+
+```java
+BlockHash hash = BlockHash.of("EBYw1GBqYzmgh9c8Mx3j8eoCRb4yGum5oadGpzMPQExM");
+List<BlockHeader> blockHeaders = aergoClient.getBlockOperation().listBlockHeaders(hash, 10);
+```
+
+By height and count.
+
+```java
+long height = 100L;
+List<BlockHeader> blockHeaders = aergoClient.getBlockOperation().listBlockHeaders(height, 10);
+```
+
 ### getBlock
 
 By block hash.
@@ -216,24 +250,6 @@ long height = 10L;
 Block block = aergoClient.getBlockOperation().getBlock(height);
 ```
 
-### listBlockHeaders
-
-`listBlockHeaders` operation do getting block header in backward.
-
-By hash and count.
-
-```java
-BlockHash hash = BlockHash.of("EBYw1GBqYzmgh9c8Mx3j8eoCRb4yGum5oadGpzMPQExM");
-List<BlockHeader> blockHeaders = aergoClient.getBlockOperation().listBlockHeaders(hash, 10);
-```
-
-By height and count.
-
-```java
-long height = 100L;
-List<BlockHeader> blockHeaders = aergoClient.getBlockOperation().listBlockHeaders(height, 10);
-```
-
 **[⬆ Back to Top](#AergoClient)**
 
 ## BlockchainOperation
@@ -246,6 +262,14 @@ Get blockchain status.
 
 ```java
 BlockchainStatus blockchainStatus = aergoClient.getBlockchainOperation().getBlockchainStatus();
+```
+
+### getChainInfo
+
+Get chain info.
+
+```java
+ChainInfo chainInfo = aergoClient.getBlockchainOperation().getChainInfo();
 ```
 
 ### listPeers

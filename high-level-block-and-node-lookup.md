@@ -32,7 +32,7 @@ BlockHash blockHash = BlockHash.of("EBYw1GBqYzmgh9c8Mx3j8eoCRb4yGum5oadGpzMPQExM
 long blockHeight = 100L;
 
 // get block header by hash
-BlockHeader blockHeadersByHash = wallet.getBlockHeader(blockHash);
+BlockHeader blockHeaderByHash = wallet.getBlockHeader(blockHash);
 
 // get block header by height
 BlockHeader blockHeaderByHeight = wallet.getBlockHeader(blockHeight);

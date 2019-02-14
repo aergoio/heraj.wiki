@@ -42,7 +42,7 @@ AergoClient aergoClient = new AergoClientBuilder()
 // create an account
 Account account = ...
 
-// stake 100 aergo
+// unstake 100 aergo
 aergoClient.getAccountOperation().unstake(account, Aer.of("100", Unit.AERGO), account.incrementAndGetNonce());
 
 // wait for next block to generate

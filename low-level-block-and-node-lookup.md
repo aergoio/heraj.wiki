@@ -20,7 +20,7 @@ long bestBlockHeight = aergoClient.getBlockchainOperation().getBlockchainStatus(
 client.close();
 ```
 
-## Lookup block
+## Lookup block info
 
 ```java
 // build client
@@ -28,33 +28,26 @@ AergoClient aergoClient = new AergoClientBuilder()
     .withEndpoint("localhost:7845")
     .build();
 
-// get block by hash
 BlockHash blockHash = BlockHash.of("EBYw1GBqYzmgh9c8Mx3j8eoCRb4yGum5oadGpzMPQExM");
-Block blockByhash = aergoClient.getBlockOperation().getBlock(blockHash);
-
-// get block by height
 long blockHeight = 100L;
-Block blockByHeight = aergoClient.getBlockOperation().getBlock(blockHeight);
 
-// close client
-client.close();
-```
+// get block header by hash
+BlockHeader blockHeaderByhash = aergoClient.getBlockOperation().getBlockHeader(blockHash);
 
-## Lookup block headers
-
-```java
-// build client
-AergoClient aergoClient = new AergoClientBuilder()
-    .withEndpoint("localhost:7845")
-    .build();
+// get block header by height
+BlockHeader blockHeaderByHeight = aergoClient.getBlockOperation().getBlockHeader(blockHeight);
 
 // list 10 block headers from corresponding block in backword
-BlockHash blockHash = BlockHash.of("EBYw1GBqYzmgh9c8Mx3j8eoCRb4yGum5oadGpzMPQExM");
 List<BlockHeader> blockHeadersByHash = aergoClient.getBlockOperation().listBlockHeaders(blockHash, 10);
 
 // list 10 block headers from corresponding block in backword
-long blockHeight = 100L;
 List<BlockHeader> blockHeadersByHeight = aergoClient.getBlockOperation().listBlockHeaders(blockHeight, 10);
+
+// get block by hash
+Block blockByhash = aergoClient.getBlockOperation().getBlock(blockHash);
+
+// get block by height
+Block blockByHeight = aergoClient.getBlockOperation().getBlock(blockHeight);
 
 // close client
 client.close();
@@ -67,6 +60,9 @@ client.close();
 AergoClient aergoClient = new AergoClientBuilder()
     .withEndpoint("localhost:7845")
     .build();
+
+// get chain info of connected node
+ChainInfo chainInfo = aergoClient.getBlockchainOperation().getChainInfo();
 
 // get metrics of connected node
 NodeStatus nodeStatus = aergoClient.getBlockchainOperation().getNodeStatus();

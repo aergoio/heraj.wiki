@@ -19,6 +19,7 @@
 * [Api](https://github.com/aergoio/heraj/wiki/api)
   * [Wallet](https://github.com/aergoio/heraj/wiki/wallet-api)
   * [Aergo Client](https://github.com/aergoio/heraj/wiki/aergo-client-api)
+  * [Account](https://github.com/aergoio/heraj/wiki/account-api)
 * [Examples](https://github.com/aergoio/heraj/wiki/examples)
 * [Javadoc](https://aergoio.github.io/heraj/)
 * [Release](https://github.com/aergoio/heraj/wiki/release)

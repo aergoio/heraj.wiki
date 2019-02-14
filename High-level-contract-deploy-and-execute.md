@@ -125,10 +125,10 @@ ContractInvocation query = contractInterface.newInvocationBuilder()
     .build();
 
 // query request
-ContractResult query = wallet.query(query);
+ContractResult queryResult = wallet.query(query);
 
 // bind query data to java object
-Data data = query.bind(Data.class);
+Data data = queryResult.bind(Data.class);
 
 // close wallet
 wallet.close();
@@ -173,10 +173,10 @@ ContractInvocation query = contractInterface.newInvocationBuilder()
     .build();
 
 // query request
-ContractResult query = wallet.query(query);
+ContractResult queryResult = wallet.query(query);
 
 // bind query data to java object
-Data data = query.bind(Data.class);
+Data data = queryResult.bind(Data.class);
 
 // close wallet
 wallet.close();
@@ -202,8 +202,12 @@ ContractInvocation query = contractInterface.newInvocationBuilder()
     .args(someKey)
     .build();
 
+// query request
+ContractResult queryResult = wallet.query(query);
+
+// bind query data to java object
 // Data class must be same as json format
-Data data = wallet.query(query).bind(Data.class);
+Data data = queryResult.bind(Data.class);
 
 // close wallet
 wallet.close();

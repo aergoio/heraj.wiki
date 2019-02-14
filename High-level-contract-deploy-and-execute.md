@@ -134,7 +134,7 @@ Data data = query.bind(Data.class);
 wallet.close();
 ```
 
-# Execute
+## Execute
 
 You can execute contract function using contract interface
 
@@ -182,7 +182,7 @@ Data data = query.bind(Data.class);
 wallet.close();
 ```
 
-# Query
+## Query
 
 You already have seen the way binding contract query result to java object. Since query result is in json format, you can bind it to java object with matching field name and type.
 

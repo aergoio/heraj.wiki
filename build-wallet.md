@@ -10,9 +10,74 @@ Secure         : stores the key in a binded java keystore.
 ServerKeyStore : stores the key in a server key store.
 ```
 
-If you just want a testing, use _Naive_ type. Otherwise, _Secure_ or _ServerKeyStore_ type is preferred. You can build wallet with _WalletBuilder_. Wallet can have multiple setting by calling _withxx_ method. For more information about it, see [wallet configuration](https://github.com/aergoio/heraj/wiki/wallet_configuration)
+If you just want a testing, use _Naive_ type. Otherwise, _Secure_ or _ServerKeyStore_ type is preferred. You can build wallet with _WalletBuilder_. Wallet can have multiple setting by calling _withxx_ method.
 
-## Naive, ServerKeyStore
+## Configuration
+
+### addConfiguration
+
+add configuration with key and value
+```java
+Wallet wallet = new WalletBuilder()
+   .addConfiguration("key", "value")
+   .build();
+```
+
+### withEndPoint
+
+configure endpoint for node
+```java
+Wallet wallet = new WalletBuilder()
+   .withEndPoint("localhost:7845")
+   .build();
+```
+
+### withNonBlockingConnect
+
+Connect to the node using netty
+```java
+Wallet wallet = new WalletBuilder()
+   .withNonBlockingConnect()
+   .build();
+```
+
+### withBlockingConnect
+
+Connect to the node using okhttp
+```java
+Wallet wallet = new WalletBuilder()
+   .withBlockingConnect()
+   .build();
+```
+
+### withTimeout
+
+Set timeout for each request. Note that if connection refused, this would not work. Timeout is applied only for connected case. If you successfully connect to the node and send request and it's take long time, then it may be timed out.
+```java
+Wallet wallet = new WalletBuilder()
+   .withTimeout(10, TimeUnit.SECONDS) // 10 seconds timeout
+   .build();
+```
+
+### withRetry
+
+Retry for all failure case.
+```java
+Wallet wallet = new WalletBuilder()
+   .withRetry(3, 10, TimeUnit.SECONDS) // 3 retry for 10 seconds interval
+   .build();
+```
+
+### withNonceRefresh
+
+If request failed with nonce related exception, synchronize cached nonce value with blockchain and send request again. This is similar with _withRetry_. But it's calculated after all other strategies (eg. _withRetry_, _withTimeout_, ...) are applied.
+```java
+Wallet wallet = new WalletBuilder()
+   .withNonceRefresh(3, 10, TimeUnit.SECONDS) // 3 nonce refresh for 10 seconds interval
+   .build();
+```
+
+## Building Naive, ServerKeyStore wallet
 
 Usage of _Naive_, _ServerKeystore_ wallet is same. Just use corresponding type to build argument.
 
@@ -54,7 +119,7 @@ Wallet wallet = new WalletBuilder()
 wallet.close();
 ```
 
-## Secure
+## Building Secure type
 
 In case of _Secure_, you have to bind [java keystore](https://docs.oracle.com/javase/7/docs/api/java/security/KeyStore.html).
 

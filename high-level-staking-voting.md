@@ -42,7 +42,7 @@ Wallet wallet = new WalletBuilder()
 // bind key and unlock
 ...
 
-// stake 100 aergo
+// unstake 100 aergo
 wallet.unstake(Aer.of("100", Unit.AERGO));
 
 // wait for next block to generate

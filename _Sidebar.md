@@ -6,6 +6,7 @@
     * [Send aergo](https://github.com/aergoio/heraj/wiki/send-aergo)
     * [Staking / Voting](https://github.com/aergoio/heraj/wiki/high-level-staking-voting)
     * [Contract deploy and execute](https://github.com/aergoio/heraj/wiki/high-level-contract-deploy-and-execute)
+    * [Contract event](https://github.com/aergoio/heraj/wiki/wallet-contract-event)
     * [Smart Contract with Interface](https://github.com/aergoio/heraj/wiki/smart-contract-with-interface)
     * [Define interface for contract and execute](https://github.com/aergoio/heraj/wiki/Define-interface-for-contract-and-execute)
   * [Client](https://github.com/aergoio/heraj/wiki/getting-started-aergo-client)

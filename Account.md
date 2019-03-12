@@ -1,5 +1,4 @@
-
-# Create an account
+# Account
 
 ## Create with a key
 

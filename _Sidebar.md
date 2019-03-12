@@ -8,7 +8,7 @@
     * [Contract deploy and execute](https://github.com/aergoio/heraj/wiki/high-level-contract-deploy-and-execute)
     * [Smart Contract with Interface](https://github.com/aergoio/heraj/wiki/smart-contract-with-interface)
     * [Define interface for contract and execute](https://github.com/aergoio/heraj/wiki/Define-interface-for-contract-and-execute)
-  * [Aergo Client](https://github.com/aergoio/heraj/wiki/getting-started-aergo-client)
+  * [Client](https://github.com/aergoio/heraj/wiki/getting-started-aergo-client)
     * [Build aergo client](https://github.com/aergoio/heraj/wiki/build-aergo-client)
     * [Block, Node Lookup](https://github.com/aergoio/heraj/wiki/low-level-block-and-node-lookup)
     * [Create an account](https://github.com/aergoio/heraj/wiki/create-an-account)

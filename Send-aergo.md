@@ -29,7 +29,7 @@ wallet.unlock(authentication);
 
 // build RawTransaction
 AccountAddress recipient = AccountAddress.of("AmLbHdVs4dNpRzyLirs8cKdV26rPJJxpVXG1w2LLZ9pKfqAHHdyg");
-BytesValue payload = new Bytesvalue("I am payload".getBytes());
+BytesValue payload = new BytesValue("I am payload".getBytes());
 RawTransaction rawTransaction = RawTransaction.newBuilder()
     .from(wallet.getAccount())
     .to(recipient)

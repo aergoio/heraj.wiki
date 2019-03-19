@@ -66,9 +66,9 @@
 > git add . && git commit
 ```
 10. Update wiki (api changes, example link)
-11. Merge release/vx.x.x branch to master, develop
-12. Checkout to develop and remove release/vx.x.x branch
-13. Update version to y.y.y-SNAPSHOT and commit it
+11. Merge hotfix/vx.x.x branch to master
+12. Merge hotfix/vx.x.x branch to develop while keeping SNAPSHOT version in develop
+12. Checkout to develop and remove hotfix/vx.x.x branch
 
 
 ## Releases

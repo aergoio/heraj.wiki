@@ -44,7 +44,7 @@
     1. If found bug, bugfix commit to release/vx.x.x branch; goto 4
     2. If no bug founded, goto 5
 5. Update examples (make sure all the examples work), README.md files, annotations
-6. Update version to x.x.x in gradle.properties and commit it
+6. Update version to x.x.x in gradle.properties, README.md and commit it (including 5)
 7. Pin tag vx.x.x & push it
 8. Upload to bintray central
 ```sh

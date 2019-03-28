@@ -3,12 +3,12 @@
 ## Main (from develop branch)
 
 1. Make release/vx.x.x branch and checkout to it
-2. Update version to x.x.x in gradle.properties and commit it
-3. Fix protobuf x.x version by tag
-4. Test api with aergo chain x.x version by integration test
+2. Fix protobuf x.x version by tag
+3. Test api with aergo chain x.x version by integration test
     1. If found bug, bugfix commit to release/vx.x.x branch; goto 4
     2. If no bug founded, goto 5
-5. Update examples (make sure all the examples work), README.md files, annotations
+4. Update examples (make sure all the examples work), README.md files, annotations
+5. Update version to x.x.x in gradle.properties and commit it
 6. Pin tag vx.x.x & push it
 7. Upload to bintray central
 ```sh

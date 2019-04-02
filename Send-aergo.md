@@ -8,53 +8,6 @@ One of the most important thing is sending aergo. Aergo is money. So you have to
 
 You can send aergo by doing all the previous process. Preferred way is to just use a simple api method _send_.
 
-## Build transaction and commit
-
-Using recipient address
-
-```java
-// build wallet
-Wallet wallet = new WalletBuilder()
-    .withEndpoint("localhost:7845")
-    .build(WalletType.Naive);
-
-// assume key is stored
-...
-
-// unlock account
-AccountAddress sender = AccountAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
-String password = "password";
-Authentication authentication  = Authentication.of(sender, password);
-wallet.unlock(authentication);
-
-// build RawTransaction
-AccountAddress recipient = AccountAddress.of("AmLbHdVs4dNpRzyLirs8cKdV26rPJJxpVXG1w2LLZ9pKfqAHHdyg");
-BytesValue payload = new BytesValue("I am payload".getBytes());
-RawTransaction rawTransaction = RawTransaction.newBuilder()
-    .from(wallet.getAccount())
-    .to(recipient)
-    .amount("10000", Unit.AER)
-    .nonce(wallet.incrementAndGetNonce())
-    .fee(Fee.of(Aer.of("100", Unit.AER), 5)) // optional
-    .payload(payload) // optional
-    .build();
-
-// sign transaction
-Transaction signed = wallet.sign(rawTransaction);
-
-// commit transaction
-TxHash txHash = wallet.commit(signed);
-
-// get commited transaction
-Transaction queried = wallet.getTransaction(txHash);
-
-// check whether a transaction is confirmed
-System.out.println(queried.isConfirmed());
-
-// close wallet
-wallet.close();
-```
-
 Using recipient name
 
 ```java
@@ -80,7 +33,6 @@ RawTransaction rawTransaction = RawTransaction.newBuilder()
     .to(recipientName)
     .amount("10000", Unit.AER)
     .nonce(wallet.incrementAndGetNonce())
-    .fee(Fee.of(Aer.of("100", Unit.AER), 5)) // optional
     .payload(payload) // optional
     .build();
 
@@ -125,11 +77,11 @@ wallet.unlock(authentication);
 AccountAddress recipient = AccountAddress.of("AmLbHdVs4dNpRzyLirs8cKdV26rPJJxpVXG1w2LLZ9pKfqAHHdyg");
 
 // send without payload
-wallet.send(recipient , Aer.of("100", Unit.GAER), Fee.of(Aer.of("100", Unit.AER), 5));
+wallet.send(recipient , Aer.of("100", Unit.GAER), 5));
 
 // send with payload
 BytesValue payload = new Bytesvalue(new byte[] {1, 2, 3});
-wallet.send(recipient , Aer.of("100", Unit.GAER), Fee.of(Aer.of("100", Unit.AER), 5), payload);
+wallet.send(recipient , Aer.of("100", Unit.GAER), payload);
 
 // close wallet
 wallet.close();
@@ -156,11 +108,57 @@ wallet.unlock(authentication);
 String recipientName = "namenamename";
 
 // send without payload
-wallet.send(recipientName , Aer.of("100", Unit.GAER), Fee.of(Aer.of("100", Unit.AER), 5));
+wallet.send(recipientName , Aer.of("100", Unit.GAER), 5));
 
 // send with payload
 BytesValue payload = new Bytesvalue(new byte[] {1, 2, 3});
-wallet.send(recipientName , Aer.of("100", Unit.GAER), Fee.of(Aer.of("100", Unit.AER), 5), payload);
+wallet.send(recipientName , Aer.of("100", Unit.GAER), payload);
+
+// close wallet
+wallet.close();
+```
+
+## Build transaction and commit
+
+Using recipient address
+
+```java
+// build wallet
+Wallet wallet = new WalletBuilder()
+    .withEndpoint("localhost:7845")
+    .build(WalletType.Naive);
+
+// assume key is stored
+...
+
+// unlock account
+AccountAddress sender = AccountAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
+String password = "password";
+Authentication authentication  = Authentication.of(sender, password);
+wallet.unlock(authentication);
+
+// build RawTransaction
+AccountAddress recipient = AccountAddress.of("AmLbHdVs4dNpRzyLirs8cKdV26rPJJxpVXG1w2LLZ9pKfqAHHdyg");
+BytesValue payload = new BytesValue("I am payload".getBytes());
+RawTransaction rawTransaction = RawTransaction.newBuilder()
+    .from(wallet.getAccount())
+    .to(recipient)
+    .amount("10000", Unit.AER)
+    .nonce(wallet.incrementAndGetNonce())
+    .payload(payload) // optional
+    .build();
+
+// sign transaction
+Transaction signed = wallet.sign(rawTransaction);
+
+// commit transaction
+TxHash txHash = wallet.commit(signed);
+
+// get commited transaction
+Transaction queried = wallet.getTransaction(txHash);
+
+// check whether a transaction is confirmed
+System.out.println(queried.isConfirmed());
 
 // close wallet
 wallet.close();

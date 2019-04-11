@@ -96,8 +96,24 @@ EventFilter filter = EventFilter.newBuilder(contract)
     .recentBlockCount(100);
     .build();
 
-// show events
-Subscription<Event> subscription = wallet.subscribeEvent(filter);
+// subscribe events
+Subscription<Event> subscription = wallet.subscribeEvent(filter, new StreamObserver<Event>() {
+
+    @Override
+    public void onNext(Event value) {
+      System.out.println("Received event: " + value);
+    }
+
+    @Override
+    public void onError(Throwable t) {
+      System.out.println("Received event error: " + t);
+    }
+
+    @Override
+    public void onCompleted() {
+      System.out.println("Event finished");
+    }
+}););
 
 // unsubscribe event
 subscription.unsubscribe();

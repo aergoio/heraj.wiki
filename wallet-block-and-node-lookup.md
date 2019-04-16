@@ -61,6 +61,12 @@ Wallet wallet = new WalletBuilder()
     .withEndpoint("localhost:7845")
     .build(WalletType.Naive);
 
+// get chain id hash of connected node
+ChainIdHash chainIdHash = wallet.getChainIdHash();
+
+// get blockchain status of connected node
+BlockchainStatus blockchainStatus = wallet.getBlockchainStatus();
+
 // get chain info of connected node
 ChainInfo chainInfo = wallet.getChainInfo();
 

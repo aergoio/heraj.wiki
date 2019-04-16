@@ -1,6 +1,6 @@
 # Build wallet
 
-Wallet an interface to use aergochain with keystore. You can save, export key and sign using wallet throughout keystore. And you can commit transaction, deploy/execute/query smart contract using wallet. Additionaly, you don't have to consider an nonce of account since wallet caches nonce and refresh if nonce error occurred.
+Wallet an interface to keystore alongside with aergochain. You can save, export key and sign using wallet throughout keystore. Also, you can commit transaction, deploy/execute/query smart contract using wallet. Additionaly, you don't have to consider an nonce of account since wallet caches nonce and refresh on nonce error.
 
 Wallet has 3 type distinguished by the way storing aergo key
 
@@ -17,19 +17,21 @@ If you just want a testing, use _Naive_ type. Otherwise, _Secure_ or _ServerKeyS
 ### addConfiguration
 
 add configuration with key and value
+
 ```java
 Wallet wallet = new WalletBuilder()
    .addConfiguration("key", "value")
-   .build();
+   .build(WalletType.Naive);
 ```
 
 ### withEndPoint
 
 configure endpoint for node
+
 ```java
 Wallet wallet = new WalletBuilder()
    .withEndPoint("localhost:7845")
-   .build();
+   .build(WalletType.Naive);
 ```
 
 ### withNonBlockingConnect
@@ -38,7 +40,7 @@ Connect to the node using netty
 ```java
 Wallet wallet = new WalletBuilder()
    .withNonBlockingConnect()
-   .build();
+   .build(WalletType.Naive);
 ```
 
 ### withBlockingConnect
@@ -47,34 +49,37 @@ Connect to the node using okhttp
 ```java
 Wallet wallet = new WalletBuilder()
    .withBlockingConnect()
-   .build();
+   .build(WalletType.Naive);
 ```
 
 ### withTimeout
 
-Set timeout for each request. Note that if connection refused, this would not work. Timeout is applied only for connected case. If you successfully connect to the node and send request and it's take long time, then it may be timed out.
+Set timeout for each request. Note that if connection refused, this would not work. Timeout is applied only for connected case. If you successfully connected to the node and send request takes long time, then it may be timed out.
+
 ```java
 Wallet wallet = new WalletBuilder()
    .withTimeout(10, TimeUnit.SECONDS) // 10 seconds timeout
-   .build();
+   .build(WalletType.Naive);
 ```
 
 ### withRetry
 
 Retry for all failure case.
+
 ```java
 Wallet wallet = new WalletBuilder()
    .withRetry(3, 10, TimeUnit.SECONDS) // 3 retry for 10 seconds interval
-   .build();
+   .build(WalletType.Naive);
 ```
 
 ### withNonceRefresh
 
 If request failed with nonce related exception, synchronize cached nonce value with blockchain and send request again. This is similar with _withRetry_. But it's calculated after all other strategies (eg. _withRetry_, _withTimeout_, ...) are applied.
+
 ```java
 Wallet wallet = new WalletBuilder()
    .withNonceRefresh(3, 10, TimeUnit.SECONDS) // 3 nonce refresh for 10 seconds interval
-   .build();
+   .build(WalletType.Naive);
 ```
 
 ## Building Naive, ServerKeyStore wallet

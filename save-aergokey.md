@@ -53,7 +53,9 @@ You can unlock or lock with authentication which used in storing key.
 
 ```java
 // build wallet
-Wallet wallet = ...
+Wallet wallet = new WalletBuilder()
+    .withEndpoint("localhost:7845")
+    .build(WalletType.Naive);
 
 // make authentication here, address is an account address of stored key
 AccountAddress address = AccountAddress.of("AmLo9CGR3xFZPVKZ5moSVRNW1kyscY9rVkCvgrpwNJjRUPUWadC5");
@@ -63,8 +65,9 @@ Authentication authentication  = Authentication.of(address, password);
 // unlock account to use it
 wallet.unlock(authentication);
 
+
 // do your logic
-...
+
 
 // lock account
 wallet.lock(authentication);
@@ -83,20 +86,33 @@ Wallet wallet = new WalletBuilder()
     .withEndpoint("localhost:7845")
     .build(WalletType.Secure);
 
-// assume keystore is binded
-...
+// load keystore
+java.security.KeyStore keyStore = java.security.KeyStore.getInstance("PKCS12");
+String keyStorePath = "your_store_path";
+String keyStorePassword = "your_store_password";
+try {
+  keyStore.load(new FileInputStream(keyStorePath),
+      keyStorePassword.toCharArray());
+} catch (CertificateException | IOException e) {
+  // make keystore if not exists
+  keyStore.load(null, keyStorePassword.toCharArray());
+}
+
+// bind keystore
+wallet.bindKeyStore(keyStore);
 
 // make an new aergo key and save it
-...
+AergoKey key = new AergoKeyGenerator().create();
+String password = "password";
+wallet.saveKey(key, password);
+
 
 // do your logic
-...
+
 
 // store keystore information
-String keyStorePath = "your_store_path";
-String keyStorePasword = "your_store_password";
-wallet.storeKeyStore(keyStorePath, keyStorePasword);
+wallet.storeKeyStore(keyStorePath, keyStorePassword);
 
 // close wallet
-wallet.close();
+wallet.close()
 ```

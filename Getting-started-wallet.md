@@ -1,8 +1,0 @@
-* [Build wallet](https://github.com/aergoio/heraj/wiki/build-wallet)
-* [Block, Node Lookup](https://github.com/aergoio/heraj/wiki/wallet-block-and-node-lookup)
-* [Save AergoKey](https://github.com/aergoio/heraj/wiki/save-aergokey)
-* [Send aergo](https://github.com/aergoio/heraj/wiki/send-aergo)
-* [Staking / Voting](https://github.com/aergoio/heraj/wiki/wallet-staking-voting)
-* [Contract deploy and execute](https://github.com/aergoio/heraj/wiki/wallet-contract-deploy-and-execute)
-* [Contract event](https://github.com/aergoio/heraj/wiki/wallet-contract-event)
-* [Smart Contract with Interface](https://github.com/aergoio/heraj/wiki/smart-contract-with-interface)

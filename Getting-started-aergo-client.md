@@ -1,8 +1,0 @@
-* [Build aergo client](https://github.com/aergoio/heraj/wiki/build-aergo-client)
-* [Block, Node Lookup](https://github.com/aergoio/heraj/wiki/client-block-and-node-lookup)
-* [Account](https://github.com/aergoio/heraj/wiki/account)
-* [Using server keystore](https://github.com/aergoio/heraj/wiki/using-server-keystore)
-* [Commit transaction](https://github.com/aergoio/heraj/wiki/commit-transaction)
-* [Staking / Voting](https://github.com/aergoio/heraj/wiki/client-staking-voting)
-* [Contract deploy and execute](https://github.com/aergoio/heraj/wiki/client-contract-deploy-and-execute)
-* [Contract event](https://github.com/aergoio/heraj/wiki/client-contract-event)

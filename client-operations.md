@@ -1,0 +1,6 @@
+* [AccountOperation](https://aergoio.github.io/heraj/javadoc/hera/api/AccountOperation.html)
+* [KeyStoreOperation](https://aergoio.github.io/heraj/javadoc/hera/api/KeyStoreOperation.html)
+* [BlockOperation](https://aergoio.github.io/heraj/javadoc/hera/api/BlockOperation.html)
+* [BlockchainOperation](https://aergoio.github.io/heraj/javadoc/hera/api/BlockchainOperation.html)
+* [TransactionOperation](https://aergoio.github.io/heraj/javadoc/hera/api/TransactionOperation.html)
+* [ContractOperation](https://aergoio.github.io/heraj/javadoc/hera/api/ContractOperation.html)

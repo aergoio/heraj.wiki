@@ -1,8 +1,6 @@
 # Contract event
 
-In aergo smart contract, there is an event in contract execution.
-
-eg.
+Assume you have followint lua smart contract
 
 ```lua
 function constructor(key, arg1, arg2)
@@ -24,37 +22,33 @@ end
 abi.register(set, get)
 ```
 
-You can receive an event using sdk with filtering.
-
 ## Building event filter
 
-we provide an detailed filter. It can be used in several use case. Note that all the event fields are applied in intersection.
-
 ```java
-// when filtering an event with name = 'event1' and args = [ "arg1", 333 ]
+// target contract
+ContractAddress contract = ContractAddress.of("AmLbHdVs4dNpRzyLirs8cKdV26rPJJxpVXG1w2LLZ9pKfqAHHdyg");
+
+// when filtering an event with name = 'set' and args = [ "arg1", 333 ]
 // between block 300 ~ 400
-ContractAddress contract = "...";
 EventFilter filter = EventFilter.newBuilder(contract)
-    .eventName("event1")
-    .args(asList(new Object[]{ "arg1", 333}))
+    .eventName("set")
+    .args(asList(new Object[] {"arg1", 333}))
     .fromBlockNumber(300L)
     .toBlockNumber(400L)
     .build();
 
-// when filtering an event with name = 'event1' and args = [ "arg1", 333 ]
+// when filtering an event with name = 'set' and args = [ "arg1", 333 ]
 // from the recent block to 100 block backwardly
-ContractAddress contract = "...";
-EventFilter filter = EventFilter.newBuilder(contract)
-    .eventName("event1")
-    .args(asList(new Object[]{ "arg1", 333}))
-    .recentBlockCount(100);
+EventFilter filter2 = EventFilter.newBuilder(contract)
+    .eventName("set")
+    .args(asList(new Object[] {"arg1", 333}))
+    .recentBlockCount(100)
     .build();
 
 // when showing all the event of special address
 // from the recent block to 100 block backwardly
-ContractAddress contract = "...";
-EventFilter filter = EventFilter.newBuilder(contract)
-    .recentBlockCount(100);
+EventFilter filter3 = EventFilter.newBuilder(contract)
+    .recentBlockCount(100)
     .build();
 ```
 
@@ -69,7 +63,9 @@ Wallet wallet = new WalletBuilder()
     .build(WalletType.Naive);
 
 // build some filter
-EventFilter filter = ...;
+EventFilter filter = EventFilter.newBuilder(contract)
+    .recentBlockCount(100)
+    .build();
 
 // show events
 List<Event> events = wallet.listEvents(filter);
@@ -88,32 +84,35 @@ Wallet wallet = new WalletBuilder()
     .withEndpoint("localhost:7845")
     .build(WalletType.Naive);
 
+// target contract
+ContractAddress contract = ContractAddress.of("AmLbHdVs4dNpRzyLirs8cKdV26rPJJxpVXG1w2LLZ9pKfqAHHdyg");
+
 // build some filter
 // note that when subscribing event, you have to set recentBlockCount
 EventFilter filter = EventFilter.newBuilder(contract)
-    .eventName("event1")
-    .args(asList(new Object[]{ "arg1", 333}))
-    .recentBlockCount(100);
+    .eventName("set")
+    .args(asList(new Object[] {"arg1", 333}))
+    .recentBlockCount(100)
     .build();
 
 // subscribe events
 Subscription<Event> subscription = wallet.subscribeEvent(filter, new StreamObserver<Event>() {
 
-    @Override
-    public void onNext(Event value) {
-      System.out.println("Received event: " + value);
-    }
+  @Override
+  public void onNext(Event value) {
+    System.out.println("Received event: " + value);
+  }
 
-    @Override
-    public void onError(Throwable t) {
-      System.out.println("Received event error: " + t);
-    }
+  @Override
+  public void onError(Throwable t) {
+    System.out.println("Received event error: " + t);
+  }
 
-    @Override
-    public void onCompleted() {
-      System.out.println("Event finished");
-    }
-}););
+  @Override
+  public void onCompleted() {
+    System.out.println("Event finished");
+  }
+});
 
 // unsubscribe event
 subscription.unsubscribe();

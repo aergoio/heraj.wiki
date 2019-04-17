@@ -1,7 +1,5 @@
 # Staking and Voting
 
-Staking is an action of holding aergo. Why staking? In dPos, block producers are elected by voters. Then how to collect votes? Sending aergo to a special account? Making that account rich? No, we can collect votes with the amount of staked aergo.
-
 ## Stake
 
 ```java
@@ -26,10 +24,10 @@ wallet.stake(Aer.of("10000", Unit.AERGO));
 Thread.sleep(1500L);
 
 // get staking info
-StakeInfo stakingInfo = wallet.getStakingInfo();
+StakeInfo stakeInfo = wallet.getStakingInfo();
 
 // show staked 10000 aergo amount
-System.out.println(stakingInfo);
+System.out.println(stakeInfo);
 
 // close wallet
 wallet.close();
@@ -43,8 +41,14 @@ Wallet wallet = new WalletBuilder()
     .withEndpoint("localhost:7845")
     .build(WalletType.Naive);
 
-// bind key and unlock
-...
+// bind key
+AergoKey aergoKey = new AergoKeyGenerator().create();
+String password = "password";
+wallet.saveKey(aergoKey, password);
+
+// unlock account
+Authentication authentication = Authentication.of(aergoKey.getAddress(), password);
+wallet.unlock(authentication);
 
 // unstake 10000 aergo
 wallet.unstake(Aer.of("10000", Unit.AERGO));
@@ -53,10 +57,10 @@ wallet.unstake(Aer.of("10000", Unit.AERGO));
 Thread.sleep(1500L);
 
 // get staking info
-StakingInfo stakingInfo = wallet.getStakingInfo();
+StakeInfo stakeInfo = wallet.getStakingInfo();
 
 // show staked 0 aergo amount
-System.out.println(stakingInfo);
+System.out.println(stakeInfo);
 
 // close wallet
 wallet.close();
@@ -115,5 +119,5 @@ Wallet wallet = new WalletBuilder()
 List<ElectedCandidate> elected = wallet.listElectedBps(23);
 
 // close wallet
-wallet.close();```java
+wallet.close();
 ```

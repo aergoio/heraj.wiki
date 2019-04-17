@@ -1,4 +1,4 @@
-# Save aergokey
+# Key management
 
 To use wallet, you have to save key and unlock it.
 
@@ -16,6 +16,15 @@ Wallet wallet = new WalletBuilder()
 AergoKey key = new AergoKeyGenerator().create();
 String password = "password";
 wallet.saveKey(key, password);
+
+// unlock to use it
+Authentication authentication = new Authentication(key.getAddress(), password);
+wallet.unlock(authentication);
+
+// do your logic
+
+// remember to close it
+wallet.close();
 ```
 
 _Secure_ wallet.
@@ -31,8 +40,7 @@ java.security.KeyStore keyStore = java.security.KeyStore.getInstance("PKCS12");
 String keyStorePath = "your_store_path";
 String keyStorePassword = "your_store_password";
 try {
-  keyStore.load(new FileInputStream(keyStorePath),
-      keyStorePassword.toCharArray());
+  keyStore.load(new FileInputStream(keyStorePath), keyStorePassword.toCharArray());
 } catch (CertificateException | IOException e) {
   // make keystore if not exists
   keyStore.load(null, keyStorePassword.toCharArray());
@@ -45,6 +53,15 @@ wallet.bindKeyStore(keyStore);
 AergoKey key = new AergoKeyGenerator().create();
 String password = "your_password";
 wallet.saveKey(key, password);
+
+// unlock to use it
+Authentication authentication = new Authentication(key.getAddress(), password);
+wallet.unlock(authentication);
+
+// do your logic
+
+// remember to close it
+wallet.close();
 ```
 
 ## Unlock, Lock
@@ -65,9 +82,7 @@ Authentication authentication  = Authentication.of(address, password);
 // unlock account to use it
 wallet.unlock(authentication);
 
-
 // do your logic
-
 
 // lock account
 wallet.lock(authentication);
@@ -78,7 +93,7 @@ wallet.close();
 
 ## Store keystore information
 
-In case of _Naive_ type, storing has no meaning. All the keystore informations are remove on program exit. For the _ServerKeyStore_ case, all key informations are automatically stored in server keystore. You don't have to do something. But in **_Secure_** case, you have to store it explicitly.
+In case of _Naive_ type, storing has no meaning. All the keystore informations are lost on program exit. For the _ServerKeyStore_ case, all key informations are automatically stored in server keystore. You don't have to do extra thing. But in **_Secure_** case, you have to explicitly store it.
 
 ```java
 // build wallet
@@ -106,9 +121,7 @@ AergoKey key = new AergoKeyGenerator().create();
 String password = "password";
 wallet.saveKey(key, password);
 
-
 // do your logic
-
 
 // store keystore information
 wallet.storeKeyStore(keyStorePath, keyStorePassword);

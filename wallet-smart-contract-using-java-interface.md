@@ -1,4 +1,4 @@
-# Interface for contract
+# Smart contract using java interface
 
 We provide a module to execute smart contract just like other java interface. If you write an interface corresponding to your smart contract function exactly, you can execute it just like other function call via wallet. It uses dynamic proxy with user-defined interface internally.
 
@@ -9,12 +9,14 @@ We provide a module to execute smart contract just like other java interface. If
 Lua has 8 types _nil, boolean, number, string, function, userdata, thread, and table_ according to [lua 5.1 official documentation](https://www.lua.org/manual/5.1/manual.html#2.2).
 
 We support only 4 basic types which can be mapped to java type.
+
 - nil     : null
 - boolean : boolean
 - number  : int, long, float, double
 - string  : String
 
 Writing interface must follow the following rule
+
 1. Any method **without return (return void)** is considered as **smart contract execution** (make a transaction).
 2. Any method **with return type** is considered as **smart contract query** (doesn't make a transaction).
 3. Interface **method and argument count** must be **same as lua code**.
@@ -56,12 +58,8 @@ function getString()
   return system.getItem("string")
 end
 
-abi.register(
-  setNil, getNil,
-  setBoolean, getBoolean,
-  setNumber, getNumber,
-  setString, getString
-)
+abi.register(setNil, setBoolean, setNumber, setString)
+abi.register_view(getNil, getBoolean, getNumber, getString)
 ```
 
 Then interface would be
@@ -91,6 +89,7 @@ public interface ValidInterface extends SmartContract {
 ## Using interface
 
 Run is simple. Just bind any _Wallet_ with unlocked key.
+
 ```java
 // create a wallet
 Wallet wallet = new WalletBuilder()
@@ -104,17 +103,13 @@ wallet.saveKey(key, password);
 wallet.unlock(Authentication.of(key.getAddress(), password));
 
 // we already have deployed smart contract
-ContractAddress contractAddress = "...";
+ContractAddress contract = ContractAddress.of("AmLbHdVs4dNpRzyLirs8cKdV26rPJJxpVXG1w2LLZ9pKfqAHHdyg");
 
 // create interface
-ValidInterface smartContarct =
-    new SmartContractFactory().create(ValidInterface.class, contractAddress);
+ValidInterface smartContarct = new SmartContractFactory().create(ValidInterface.class, contract);
 
 // bind wallet to interface
 smartContarct.bind(wallet);
-
-// set the fee of smart contract execution this can be changed later
-smartContarct.bind(Fee.getDefaultFee());
 
 // contract execution
 // you have to wait the execution to be executed

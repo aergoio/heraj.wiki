@@ -1,18 +1,8 @@
-# Send aergo
+# Making transaction
 
-One of the most important thing is sending aergo. Aergo is money. So you have to make it correctly. To send aergo is to making a transaction which send aergo. Process is simple.
+## Send
 
-1. Build raw transaction (from, to, amount, nonce is necessary)
-2. Sign the raw transaction
-3. Commit signed transaction
-
-You can send aergo by doing all the previous process. Preferred way is to just use a simple api method _send_.
-
-# Send
-
-Sending api does build, sign and commit it automatically. Make an account is unlocked.
-
-Using recipient address
+You can make a transaction by sending aergo.
 
 ```java
 // build wallet
@@ -30,47 +20,32 @@ AccountAddress sender = key.getAddress();
 Authentication authentication  = Authentication.of(sender, password);
 wallet.unlock(authentication);
 
-// recipient
+
+BytesValue payload = new BytesValue(new byte[] {1, 2, 3});
+
+/* send with address */
+
+// address recipient
 AccountAddress recipient = AccountAddress.of("AmLbHdVs4dNpRzyLirs8cKdV26rPJJxpVXG1w2LLZ9pKfqAHHdyg");
 
 // send without payload
 wallet.send(recipient , Aer.of("100", Unit.GAER));
 
 // send with payload
-BytesValue payload = new BytesValue(new byte[] {1, 2, 3});
 wallet.send(recipient , Aer.of("100", Unit.GAER), payload);
 
-// close wallet
-wallet.close();
-```
 
-Using recipient name
+/* send with name */
 
-```java
-// build wallet
-Wallet wallet = new WalletBuilder()
-    .withEndpoint("localhost:7845")
-    .build(WalletType.Naive);
-
-// save key
-AergoKey key = new AergoKeyGenerator().create();
-String password = "password";
-wallet.saveKey(key, password);
-
-// unlock account
-AccountAddress sender = key.getAddress();
-Authentication authentication  = Authentication.of(sender, password);
-wallet.unlock(authentication);
-
-// recipient
+// name recipient
 String recipientName = "namenamename";
 
 // send without payload
 wallet.send(recipientName , Aer.of("100", Unit.GAER));
 
 // send with payload
-BytesValue payload = new BytesValue(new byte[] {1, 2, 3});
 wallet.send(recipientName , Aer.of("100", Unit.GAER), payload);
+
 
 // close wallet
 wallet.close();
@@ -78,7 +53,7 @@ wallet.close();
 
 ## Build transaction and commit
 
-Using recipient address
+You can make a transaction with transaction builder.
 
 ```java
 // build wallet
@@ -101,12 +76,12 @@ ChainIdHash chainIdHash = wallet.getChainIdHash();
 AccountAddress recipient = AccountAddress.of("AmLbHdVs4dNpRzyLirs8cKdV26rPJJxpVXG1w2LLZ9pKfqAHHdyg");
 BytesValue payload = new BytesValue("I am payload".getBytes());
 RawTransaction rawTransaction = RawTransaction.newBuilder(chainIdHash)
- .from(wallet.getAccount())
- .to(recipient)
- .amount("10000", Unit.AER)
- .nonce(wallet.incrementAndGetNonce())
- .payload(payload) // optional
- .build();
+    .from(wallet.getAccount())
+    .to(recipient)
+    .amount("10000", Unit.AER)
+    .nonce(wallet.incrementAndGetNonce())
+    .payload(payload)
+    .build();
 
 // sign transaction
 Transaction signed = wallet.sign(rawTransaction);

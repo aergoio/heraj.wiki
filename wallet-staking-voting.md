@@ -2,9 +2,7 @@
 
 Staking is an action of holding aergo. Why staking? In dPos, block producers are elected by voters. Then how to collect votes? Sending aergo to a special account? Making that account rich? No, we can collect votes with the amount of staked aergo.
 
-## Staking
-
-Stake
+## Stake
 
 ```java
 // build wallet
@@ -37,7 +35,7 @@ System.out.println(stakingInfo);
 wallet.close();
 ```
 
-UnStake
+## UnStake
 
 ```java
 // build wallet
@@ -64,9 +62,7 @@ System.out.println(stakingInfo);
 wallet.close();
 ```
 
-## Voting
-
-Vote
+## Vote
 
 ```java
 // build wallet
@@ -107,7 +103,7 @@ System.out.println(voteTotal);
 wallet.close();
 ```
 
-Show elected block producers
+## Show vote result
 
 ```java
 // build wallet

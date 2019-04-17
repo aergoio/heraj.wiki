@@ -83,9 +83,6 @@ wallet.saveKey(aergoKey, password);
 Authentication authentication = Authentication.of(aergoKey.getAddress(), password);
 wallet.unlock(authentication);
 
-// stake 10000 aergo
-wallet.stake(Aer.of("10000", Unit.AERGO));
-
 // stake 10000 aergo. must stake before making vote
 wallet.stake(Aer.of("10000", Unit.AERGO));
 
@@ -97,7 +94,7 @@ List<String> candidates = new ArrayList<String>();
 candidates.add("16Uiu2HAmV6iVGuN31sZTz2GDicFPpBr6eaHn1mVM499BGwSBf6Nb");
 wallet.voteBp(candidates);
 
-//wait for next block to generate
+// wait for next block to generate
 Thread.sleep(1500L);
 
 // lookup vote total of currently binded account

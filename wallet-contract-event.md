@@ -1,6 +1,6 @@
 # Contract event
 
-Assume you have followint lua smart contract
+Assume you have following lua smart contract
 
 ```lua
 function constructor(key, arg1, arg2)

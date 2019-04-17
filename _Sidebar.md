@@ -1,6 +1,6 @@
 * [Getting started](https://github.com/aergoio/heraj/wiki/getting-started)
   * [Wallet](https://github.com/aergoio/heraj/wiki/getting-started-wallet)
-    * [Build wallet](https://github.com/aergoio/heraj/wiki/build-wallet)
+    * [Build wallet](./build-wallet)
     * [Block, Node Lookup](https://github.com/aergoio/heraj/wiki/wallet-block-and-node-lookup)
     * [Save AergoKey](https://github.com/aergoio/heraj/wiki/save-aergokey)
     * [Send aergo](https://github.com/aergoio/heraj/wiki/send-aergo)

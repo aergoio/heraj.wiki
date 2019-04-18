@@ -62,6 +62,9 @@ Wallet wallet = new WalletBuilder()
     .withEndpoint("localhost:7845")
     .build(WalletType.Naive);
 
+// target contract
+ContractAddress contract = ContractAddress.of("AmLbHdVs4dNpRzyLirs8cKdV26rPJJxpVXG1w2LLZ9pKfqAHHdyg");
+
 // build some filter
 EventFilter filter = EventFilter.newBuilder(contract)
     .recentBlockCount(100)

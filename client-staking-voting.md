@@ -1,10 +1,6 @@
 # Staking and Voting
 
-Staking is an action of holding aergo. Why staking? In DPOS, block producers are elected by voters. Then how to collect votes? Sending aergo to a special account? Making that account rich? No, we can collect votes with the amount of staked aergo.
-
-## Staking
-
-Stake
+## Stake
 
 ```java
 // build client
@@ -12,8 +8,11 @@ AergoClient aergoClient = new AergoClientBuilder()
     .withEndpoint("localhost:7845")
     .build();
 
-// create an account
-Account account = ...
+// make an account with key
+String exportedKey = "47pArdc5PNS9HYY9jMMC7zAuHzytzsAuCYGm5jAUFuD3amQ4mQkvyUaPnmRVSPc2iWzVJpC9Z";
+String password = "password";
+AergoKey key = AergoKey.of(exportedKey, password);
+Account account = new AccountFactory().create(key);
 
 // stake 100 aergo
 aergoClient.getAccountOperation().stake(account, Aer.of("100", Unit.AERGO), account.incrementAndGetNonce());
@@ -22,16 +21,16 @@ aergoClient.getAccountOperation().stake(account, Aer.of("100", Unit.AERGO), acco
 Thread.sleep(1500L);
 
 // get staking info
-StakingInfo stakingInfo = aergoClient.getAccountOperation().getStakingInfo(account.getAddress());
+StakeInfo stakeInfo = aergoClient.getAccountOperation().getStakingInfo(account.getAddress());
 
 // show staked 100 aergo amount
-System.out.println(stakingInfo);
+System.out.println(stakeInfo);
 
 // close client
-client.close();
+aergoClient.close();
 ```
 
-UnStake
+## UnStake
 
 ```java
 // build client
@@ -39,28 +38,29 @@ AergoClient aergoClient = new AergoClientBuilder()
     .withEndpoint("localhost:7845")
     .build();
 
-// create an account
-Account account = ...
+// make an account with key
+String exportedKey = "47pArdc5PNS9HYY9jMMC7zAuHzytzsAuCYGm5jAUFuD3amQ4mQkvyUaPnmRVSPc2iWzVJpC9Z";
+String password = "password";
+AergoKey key = AergoKey.of(exportedKey, password);
+Account account = new AccountFactory().create(key);
 
-// unstake 100 aergo
+// stake 100 aergo
 aergoClient.getAccountOperation().unstake(account, Aer.of("100", Unit.AERGO), account.incrementAndGetNonce());
 
 // wait for next block to generate
 Thread.sleep(1500L);
 
 // get staking info
-StakingInfo stakingInfo = aergoClient.getAccountOperation().getStakingInfo(account.getAddress());
+StakeInfo stakeInfo = aergoClient.getAccountOperation().getStakingInfo(account.getAddress());
 
-// show staked 0 aergo amount
-System.out.println(stakingInfo);
+// show staked 100 aergo amount
+System.out.println(stakeInfo);
 
 // close client
-client.close();
+aergoClient.close();
 ```
 
-## Voting
-
-Vote
+## Vote
 
 ```java
 // build client
@@ -68,43 +68,32 @@ AergoClient aergoClient = new AergoClientBuilder()
     .withEndpoint("localhost:7845")
     .build();
 
-// create an account
-Account account = ...
+// make an account with key
+String exportedKey = "47pArdc5PNS9HYY9jMMC7zAuHzytzsAuCYGm5jAUFuD3amQ4mQkvyUaPnmRVSPc2iWzVJpC9Z";
+String password = "password";
+AergoKey key = AergoKey.of(exportedKey, password);
+Account account = new AccountFactory().create(key);
 
-// stake 100 aergo. must stake before making vote
+// stake 100 aergo
 aergoClient.getAccountOperation().stake(account, Aer.of("100", Unit.AERGO), account.incrementAndGetNonce());
 
 // wait for next block to generate
 Thread.sleep(1500L);
 
-// vote
-PeerId peerId = PeerId.of("16Uiu2HAmV6iVGuN31sZTz2GDicFPpBr6eaHn1mVM499BGwSBf6Nb");
-aergoClient.getBlockchainOperation().vote(account, peerId, account.incrementAndGetNonce());
+// vote with vote id : voteBP
+String voteId = "voteBP";
+List<String> candidates = asList(new String[] { "16Uiu2HAmV6iVGuN31sZTz2GDicFPpBr6eaHn1mVM499BGwSBf6Nb" });
+aergoClient.getBlockchainOperation().vote(account, voteId, candidates, account.incrementAndGetNonce());
 
 // wait for next block to generate
 Thread.sleep(1500L);
 
-// lookup votes info
-List<VotingInfo> voteInfos = aergoClient.listVotesOf(account.getAddress());
+// get total vote info of an account
+AccountTotalVote totalVote = aergoClient.getBlockchainOperation().getVotesOf(account.getAddress());
 
-// show 100 aergo for peer '16Uiu2HAmV6iVGuN31sZTz2GDicFPpBr6eaHn1mVM499BGwSBf6Nb'
-System.out.println(voteInfos);
-
-// close client
-client.close();
-```
-
-Show elected block producers
-
-```java
-// build client
-AergoClient aergoClient = new AergoClientBuilder()
-    .withEndpoint("localhost:7845")
-    .build();
-
-// lookup 23 elected block producers from the top voted
-List<BlockProducer> elected = aergoClient.getBlockchainOperation().listElectedBlockProducers(23);
+// show elected bps
+List<ElectedCandidate> electedBps = aergoClient.getBlockchainOperation().listElected(voteId, 23);
 
 // close client
-client.close();
+aergoClient.close();
 ```

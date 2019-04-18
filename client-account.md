@@ -1,50 +1,84 @@
 # Account
 
-## Create with a key
+## Aergo key
 
-We can create an new key or import exported one.
+### Create
+
+```java
+// create an new key
+AergoKey key = new AergoKeyGenerator().create();
+```
+
+### Export
 
 ```java
 // create an new key
 AergoKey key = new AergoKeyGenerator().create();
 
-// import exported key. this key is encrypted with 'password'
-String exportedKey = "47pArdc5PNS9HYY9jMMC7zAuHzytzsAuCYGm5jAUFuD3amQ4mQkvyUaPnmRVSPc2iWzVJpC9Z"
-String decryptPassword = "password";
-AergoKey key = AergoKey.of(exportedKey, decryptPassword);
-
-// create an account with a key
-Account account = new AccountFactory().create(key);
+// export with encrypt key "password"
+String password = "password";
+String encrypted = key.export(password).getEncoded();
 ```
 
-## Create with address
-
-You can create an account with address. Create account is unable to sign unless its stored in a server keystore and its unlocked.
+### Import
 
 ```java
+// import encrypted one with decrypt key "password"
+String exportedKey = "47pArdc5PNS9HYY9jMMC7zAuHzytzsAuCYGm5jAUFuD3amQ4mQkvyUaPnmRVSPc2iWzVJpC9Z"
+String password = "password";
+AergoKey key = AergoKey.of(exportedKey, password);
+```
+
+## Account
+
+### Create with key
+
+```java
+// create new key. It's signable
+AergoKey key = new AergoKeyGenerator().create();
+Account account = new AccountFactory().create(key);
+
+// same as key 
+AergoKey binded = account.getKey();
+```
+
+### Create with address
+
+```java
+// create with address. It's not signable unless its stored in a server keystore
 AccountAddress accountAddress = AccountAddress.of("AmLbHdVs4dNpRzyLirs8cKdV26rPJJxpVXG1w2LLZ9pKfqAHHdyg");
 Account account = new AccountFactory().create(accountAddress);
+
+// null
+AergoKey binded = account.getKey();
 ```
 
-## Export a private key
-
-### From key
-
-We can export private key as encrypted private key with encrypt password.
+### Nonce managing
 
 ```java
-AergoKey key = new AergoKeyGenerator().create();
-String encryptPassword = "password";
-String exported = key.export(encryptPassword).getEncoded();
-```
+// build aergo client
+AergoClient aergoClient = new AergoClientBuilder()
+    .withEndpoint("localhost:7845")
+    .build();
 
-### From account
+// import aergo key
+String exportedKey = "47pArdc5PNS9HYY9jMMC7zAuHzytzsAuCYGm5jAUFuD3amQ4mQkvyUaPnmRVSPc2iWzVJpC9Z"
+String password = "password";
+AergoKey key = AergoKey.of(exportedKey, password);
 
-We can export private key from account holding aergo key
-
-```java
-AergoKey key = new AergoKeyGenerator().create();
+// build account
 Account account = new AccountFactory().create(key);
-String encryptPassword = "password";
-String exported = account.getKey().export(encryptPassword).getEncoded();
+
+// bind nonce state. if not, default nonce is 0
+AccountState state = aergoClient.getAccountOperation().getState(account);
+account.bindState(state);
+
+// get used nonce
+long usedNonce = account.getRecentlyUsedNonce();
+
+// increment and get next nonce. this is atomic operation
+long nextNonce = account.incrementAndGetNonce();
+
+// close client
+aergoClient.close();
 ```

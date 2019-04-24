@@ -6,6 +6,10 @@ Keep in mind. Everything is transaction. Block consists of several transactions.
 
 [Aergo transaction spec](https://docs.aergo.io/en/latest/specs/transactions.html)
 
+### Chain Id Hash
+
+Every transaction should have chain id hash for corresponding network.
+
 ## Fee
 
 Each transaction takes a fee to block producers.

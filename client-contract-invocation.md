@@ -31,6 +31,10 @@ AergoClient aergoClient = new AergoClientBuilder()
     .withEndpoint("localhost:7845")
     .build();
 
+// cache chain id hash
+ChainIdHash chainIdHash = aergoClient.getBlockchainOperation().getChainIdHash();
+aergoClient.cacheChainIdHash(chainIdHash);
+
 // create an account
 AergoKey aergoKey = new AergoKeyGenerator().create();
 Account account = new AccountFactory().create(aergoKey);
@@ -66,6 +70,10 @@ AergoClient aergoClient = new AergoClientBuilder()
     .withEndpoint("localhost:7845")
     .build();
 
+// cache chain id hash
+ChainIdHash chainIdHash = aergoClient.getBlockchainOperation().getChainIdHash();
+aergoClient.cacheChainIdHash(chainIdHash);
+
 // get contract interface
 ContractAddress contractAddress = ContractAddress.of("AmLbHdVs4dNpRzyLirs8cKdV26rPJJxpVXG1w2LLZ9pKfqAHHdyg");
 ContractInterface contractInterface = aergoClient.getContractOperation().getContractInterface(contractAddress);
@@ -81,6 +89,10 @@ aergoClient.close();
 AergoClient aergoClient = new AergoClientBuilder()
     .withEndpoint("localhost:7845")
     .build();
+
+// cache chain id hash
+ChainIdHash chainIdHash = aergoClient.getBlockchainOperation().getChainIdHash();
+aergoClient.cacheChainIdHash(chainIdHash);
 
 // create an account
 AergoKey aergoKey = new AergoKeyGenerator().create();
@@ -113,6 +125,10 @@ aergoClient.close();
 AergoClient aergoClient = new AergoClientBuilder()
     .withEndpoint("localhost:7845")
     .build();
+
+// cache chain id hash
+ChainIdHash chainIdHash = aergoClient.getBlockchainOperation().getChainIdHash();
+aergoClient.cacheChainIdHash(chainIdHash);
 
 // get contract interface
 ContractAddress contractAddress = ContractAddress.of("AmLbHdVs4dNpRzyLirs8cKdV26rPJJxpVXG1w2LLZ9pKfqAHHdyg");

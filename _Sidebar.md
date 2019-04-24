@@ -17,6 +17,6 @@
     * [Staking / Voting](./client-staking-voting)
     * [Contract invocation](./client-contract-invocation)
     * [Contract event](./client-contract-event)
-* [Examples](https://github.com/aergoio/heraj/tree/v1.0.0/examples/src/main/java/hera/example)
+* [Examples](https://github.com/aergoio/heraj/tree/v1.0.1/examples/src/main/java/hera/example)
 * [Javadoc](https://aergoio.github.io/heraj/)
 * [Release](./release)

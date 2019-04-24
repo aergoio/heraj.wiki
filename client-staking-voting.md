@@ -8,6 +8,10 @@ AergoClient aergoClient = new AergoClientBuilder()
     .withEndpoint("localhost:7845")
     .build();
 
+// cache chain id hash
+ChainIdHash chainIdHash = aergoClient.getBlockchainOperation().getChainIdHash();
+aergoClient.cacheChainIdHash(chainIdHash);
+
 // make an account with key
 String exportedKey = "47pArdc5PNS9HYY9jMMC7zAuHzytzsAuCYGm5jAUFuD3amQ4mQkvyUaPnmRVSPc2iWzVJpC9Z";
 String password = "password";
@@ -67,6 +71,10 @@ aergoClient.close();
 AergoClient aergoClient = new AergoClientBuilder()
     .withEndpoint("localhost:7845")
     .build();
+
+// cache chain id hash
+ChainIdHash chainIdHash = aergoClient.getBlockchainOperation().getChainIdHash();
+aergoClient.cacheChainIdHash(chainIdHash);
 
 // make an account with key
 String exportedKey = "47pArdc5PNS9HYY9jMMC7zAuHzytzsAuCYGm5jAUFuD3amQ4mQkvyUaPnmRVSPc2iWzVJpC9Z";

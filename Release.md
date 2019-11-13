@@ -17,8 +17,8 @@
 ```
 8. Write release notes and upload heraj-x.x.x.zip, heraj-x.x.x.tar.gz, fat jar files
 ```sh
-# Making heraj-x.x.x.zip and heraj-x.x.x.tar.gz files
-> ./build.sh pack fat
+# Making heraj-x.x.x.zip and heraj-x.x.x.tar.gz and fat jar files
+> ./build.sh pack & ./build.sh fat
 ```
 9. Update [Javadoc](https://aergoio.github.io/heraj/javadoc/index.html)
 ```sh

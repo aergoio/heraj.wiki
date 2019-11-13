@@ -6,7 +6,7 @@
 2. Check annotations
 3. `git branch release/vx.x.x && git checkout release/vx.x.x`
 4. Change aergo version of test and integration test with it
-5. Update version to x.x.x in gradle.properties, README && git commit -m "Prepare for vx.x.x" && git push origin
+5. Update version to x.x.x in gradle.properties, README && `git commit -m "Prepare for vx.x.x" && git push origin`
 6. If 5 success in travis, `git tag vx.x.x && git push origin vx.x.x`
 7. Upload to bintray central
 ```sh

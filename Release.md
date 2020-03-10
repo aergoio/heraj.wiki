@@ -18,14 +18,9 @@
 8. Write release notes and upload heraj-x.x.x.zip, heraj-x.x.x.tar.gz, fat jar files
 ```sh
 # Making heraj-x.x.x.zip and heraj-x.x.x.tar.gz and fat jar files
-> ./build.sh pack & ./build.sh fat
+> ./build.sh pack && ./build.sh fat
 ```
-9. Update [Javadoc](https://aergoio.github.io/heraj/javadoc/index.html)
-```sh
-> ./build.sh docs
-> cd ./build/heraj-doc
-> git add . && git commit
-```
+9. Update docs in [heraj-docs](https://github.com/aergoio/heraj-docs)
 10. `git checkout develop && git merge release/vx.x.x && git checkout master && git merge release/vx.x.x`
 11. Update version to x.x.x-SNAPSHOT in gradle.properties && git commit -m "Start vx.x.x snapshot"
 

@@ -1,1 +1,1 @@
-See https://heraj.readthedocs.io/
+Moved to https://heraj.readthedocs.io/

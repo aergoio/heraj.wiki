@@ -1,5 +1,4 @@
 * [Getting started](./getting-started)
   * [Basic concepts](./basic-concepts)
   * [Examples](https://github.com/aergoio/heraj/tree/master/examples/src/main/java/hera/example)
-* [Javadoc](https://aergoio.github.io/heraj/)
 * [Release](./release)
